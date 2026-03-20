@@ -1,0 +1,11 @@
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#2C7BE5"/><stop offset="100%" stop-color="#00A8A8"/>
+</linearGradient></defs>
+<g transform="rotate(-6 150 150)">
+<circle cx="150" cy="150" r="110" stroke="url(#grad)" stroke-width="10" fill="none"/>
+<line x1="150" y1="70" x2="150" y2="230" stroke="#2C7BE5" stroke-width="2" opacity="0.14"/>
+<line x1="70" y1="150" x2="230" y2="150" stroke="#2C7BE5" stroke-width="2" opacity="0.14"/>
+<path d="M150 70 C210 80, 225 145, 175 185 C135 215, 95 185, 110 150 C120 125, 145 125, 158 140"
+stroke="url(#grad)" stroke-width="9" fill="none" stroke-linecap="round"/>
+</g></svg>
