@@ -1,14 +1,13 @@
-<svg width="520" height="140" viewBox="0 0 520 140" xmlns="http://www.w3.org/2000/svg">
-<rect width="100%" height="100%" fill="#0B1F33"/>
-<defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-<stop offset="0%" stop-color="#4DA3FF"/><stop offset="100%" stop-color="#00D1C1"/>
-</linearGradient></defs>
-<g transform="translate(70,70) rotate(-6)">
-<circle cx="0" cy="0" r="40" stroke="url(#grad)" stroke-width="6" fill="none"/>
-<line x1="0" y1="-26" x2="0" y2="26" stroke="#FFFFFF" stroke-width="1.2" opacity="0.12"/>
-<line x1="-26" y1="0" x2="26" y2="0" stroke="#FFFFFF" stroke-width="1.2" opacity="0.12"/>
-<path d="M0 -26 C20 -22, 28 5, 12 16 C-4 26, -20 16, -14 5 C-10 -6, 0 -4, 5 2"
-stroke="url(#grad)" stroke-width="5" fill="none" stroke-linecap="round"/>
-</g>
-<text x="140" y="78" font-family="Inter, Helvetica, sans-serif" font-size="42" font-weight="500" letter-spacing="1.4" fill="#FFFFFF">
-MERIDIAN</text></svg>
+<svg width="480" height="80" viewBox="0 0 480 80" xmlns="http://www.w3.org/2000/svg">
+  <rect width="480" height="80" fill="#0d1b2e"/>
+  <!-- Meridian wordmark on dark — Manrope Light 300, lowercase, 0.10em tracking -->
+  <text
+    x="24"
+    y="52"
+    font-family="'Manrope', sans-serif"
+    font-size="36"
+    font-weight="300"
+    letter-spacing="3.6"
+    fill="#ffffff"
+    text-anchor="start">meridian</text>
+</svg>

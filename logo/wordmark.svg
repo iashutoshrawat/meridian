@@ -1,3 +1,13 @@
-<svg width="500" height="120" viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg">
-<text x="0" y="80" font-family="Inter, Helvetica, sans-serif" font-size="60" font-weight="500" letter-spacing="1.4" fill="#1A1A1A">
-MERIDIAN</text></svg>
+<svg width="480" height="80" viewBox="0 0 480 80" xmlns="http://www.w3.org/2000/svg">
+  <!-- Meridian wordmark — Manrope Light 300, lowercase, 0.10em tracking -->
+  <!-- Note: SVG text fallbacks to sans-serif; use with web font loaded in browser -->
+  <text
+    x="0"
+    y="56"
+    font-family="'Manrope', sans-serif"
+    font-size="48"
+    font-weight="300"
+    letter-spacing="4.8"
+    fill="#0d1b2e"
+    text-anchor="start">meridian</text>
+</svg>

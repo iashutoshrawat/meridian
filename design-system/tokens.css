@@ -1,0 +1,299 @@
+/* ============================================================
+   MERIDIAN DESIGN SYSTEM — CSS Custom Properties
+   Version: 1.0
+   Logo: Wordmark only ("meridian" Manrope Light). Icon TBD.
+   ============================================================ */
+
+:root {
+
+  /* ----------------------------------------------------------
+     BRAND COLORS
+  ---------------------------------------------------------- */
+  --color-navy-deep:    #0d1b2e;  /* Primary — nav, headers, type */
+  --color-navy-mid:     #1a2f47;  /* Dark surfaces, hover on dark */
+  --color-navy-light:   #243d57;  /* Elevated dark, tertiary surfaces */
+
+  --color-teal-bright:  #7edce2;  /* Logo core, highlights, active indicators */
+  --color-teal-mid:     #4a9fb5;  /* Logo body, interactive elements */
+  --color-teal-deep:    #2d6b7a;  /* Logo shadow, hover teal, deep accents */
+
+  /* ----------------------------------------------------------
+     SURFACE COLORS
+  ---------------------------------------------------------- */
+  --color-surface:          #ffffff;  /* Cards, panels, elevated surfaces */
+  --color-surface-dim:      #eef1f4;  /* Section backgrounds */
+  --color-surface-muted:    #e2e7ec;  /* Table alternates, subtle separators */
+  --color-cream:            #f5f7f9;  /* App background */
+
+  --color-neutral:          #64748b;  /* Secondary text, muted labels */
+  --color-neutral-light:    #f1f5f9;  /* Neutral tint backgrounds */
+
+  /* ----------------------------------------------------------
+     SEMANTIC COLORS — Data & Status
+  ---------------------------------------------------------- */
+  --color-positive:         #0b6a66;  /* Revenue up, LF positive, targets met */
+  --color-positive-light:   #d4f5f3;  /* Positive background tint */
+
+  --color-negative:         #b91c1c;  /* Revenue down, alerts, High priority */
+  --color-negative-light:   #fde8e8;  /* Negative background tint */
+
+  --color-warning:          #92610a;  /* Medium priority, caution states */
+  --color-warning-light:    #fef3cd;  /* Warning background tint */
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY — Families
+  ---------------------------------------------------------- */
+  --font-brand:   'Manrope', sans-serif;   /* Headlines, display, page titles */
+  --font-data:    'Inter', sans-serif;     /* Tables, body, labels, all UI data */
+
+  /* ----------------------------------------------------------
+     TYPOGRAPHY — Scale
+     Format: size / line-height / weight / letter-spacing
+  ---------------------------------------------------------- */
+
+  /* Display — hero metrics, landing */
+  --text-display-lg-size:     56px;
+  --text-display-lg-weight:   700;
+  --text-display-lg-leading:  1.1;
+  --text-display-lg-tracking: -0.02em;
+
+  --text-display-md-size:     40px;
+  --text-display-md-weight:   700;
+  --text-display-md-leading:  1.15;
+  --text-display-md-tracking: -0.02em;
+
+  /* Headlines — page titles, section headers */
+  --text-headline-lg-size:     28px;
+  --text-headline-lg-weight:   600;
+  --text-headline-lg-leading:  1.25;
+  --text-headline-lg-tracking: -0.01em;
+
+  --text-headline-md-size:     22px;
+  --text-headline-md-weight:   600;
+  --text-headline-md-leading:  1.3;
+  --text-headline-md-tracking: -0.01em;
+
+  --text-headline-sm-size:     18px;
+  --text-headline-sm-weight:   600;
+  --text-headline-sm-leading:  1.4;
+  --text-headline-sm-tracking: 0em;
+
+  /* Titles — card headers, group labels, nav items */
+  --text-title-lg-size:     16px;
+  --text-title-lg-weight:   600;
+  --text-title-lg-leading:  1.5;
+  --text-title-lg-tracking: 0.01em;
+
+  --text-title-md-size:     14px;
+  --text-title-md-weight:   600;
+  --text-title-md-leading:  1.5;
+  --text-title-md-tracking: 0em;
+
+  /* Body — descriptions, paragraphs */
+  --text-body-lg-size:     16px;
+  --text-body-lg-weight:   400;
+  --text-body-lg-leading:  1.6;
+  --text-body-lg-tracking: 0em;
+
+  --text-body-md-size:     14px;
+  --text-body-md-weight:   400;
+  --text-body-md-leading:  1.5;
+  --text-body-md-tracking: 0em;
+
+  --text-body-sm-size:     12px;
+  --text-body-sm-weight:   400;
+  --text-body-sm-leading:  1.5;
+  --text-body-sm-tracking: 0em;
+
+  /* Labels — table headers, tags, metadata */
+  --text-label-lg-size:     13px;
+  --text-label-lg-weight:   500;
+  --text-label-lg-leading:  1.4;
+  --text-label-lg-tracking: 0.01em;
+
+  --text-label-md-size:     11px;
+  --text-label-md-weight:   500;
+  --text-label-md-leading:  1.4;
+  --text-label-md-tracking: 0.06em;  /* Use uppercase + this for table headers */
+
+  --text-label-sm-size:     10px;
+  --text-label-sm-weight:   500;
+  --text-label-sm-leading:  1.4;
+  --text-label-sm-tracking: 0.08em;
+
+  /* Data — KPI numbers, metric values in tables */
+  --text-data-lg-size:     24px;
+  --text-data-lg-weight:   700;
+  --text-data-lg-leading:  1.2;
+  --text-data-lg-tracking: -0.01em;
+
+  --text-data-md-size:     18px;
+  --text-data-md-weight:   600;
+  --text-data-md-leading:  1.3;
+  --text-data-md-tracking: 0em;
+
+  --text-data-sm-size:     13px;
+  --text-data-sm-weight:   400;
+  --text-data-sm-leading:  1.4;
+  --text-data-sm-tracking: 0em;
+
+  /* Wordmark — logo only */
+  --text-wordmark-size:     inherit;  /* Set per context */
+  --text-wordmark-weight:   300;      /* Manrope Light */
+  --text-wordmark-tracking: 0.10em;
+  --text-wordmark-transform: lowercase;
+
+  /* ----------------------------------------------------------
+     SPACING — 4px base unit
+  ---------------------------------------------------------- */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+
+  /* ----------------------------------------------------------
+     BORDER RADIUS
+  ---------------------------------------------------------- */
+  --radius-sm:   4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;   /* Default for data containers */
+  --radius-xl:   12px;  /* Cards, panels */
+  --radius-2xl:  16px;
+  --radius-full: 9999px;  /* Pills only */
+
+  /* ----------------------------------------------------------
+     DATA TABLE TOKENS
+  ---------------------------------------------------------- */
+  --table-row-height-compact:  36px;
+  --table-row-height-default:  44px;
+  --table-header-size:         11px;
+  --table-header-weight:       500;
+  --table-header-tracking:     0.06em;
+  --table-cell-size:           13px;
+  --table-cell-weight:         400;
+
+  /* ----------------------------------------------------------
+     STATUS CHIP TOKENS
+  ---------------------------------------------------------- */
+  --chip-high-bg:       var(--color-negative-light);
+  --chip-high-text:     var(--color-negative);
+  --chip-med-bg:        var(--color-warning-light);
+  --chip-med-text:      var(--color-warning);
+  --chip-low-bg:        var(--color-neutral-light);
+  --chip-low-text:      var(--color-neutral);
+  --chip-reco-review-bg:   #e0f7f8;
+  --chip-reco-review-text: var(--color-teal-deep);
+  --chip-reco-accept-bg:   var(--color-positive-light);
+  --chip-reco-accept-text: var(--color-positive);
+
+  /* ----------------------------------------------------------
+     COMPONENT TOKENS
+  ---------------------------------------------------------- */
+  --nav-height:         52px;
+  --nav-bg:             var(--color-navy-deep);
+  --nav-text:           #ffffff;
+
+  --filter-bar-height:  44px;
+  --kpi-strip-height:   64px;
+
+  --btn-primary-bg:     var(--color-navy-deep);
+  --btn-primary-text:   #ffffff;
+  --btn-primary-radius: var(--radius-lg);
+
+  --btn-ghost-text:     var(--color-navy-deep);
+  --btn-ghost-radius:   var(--radius-lg);
+
+}
+
+/* ----------------------------------------------------------
+   TYPOGRAPHY UTILITY CLASSES
+---------------------------------------------------------- */
+
+.font-brand { font-family: var(--font-brand); }
+.font-data  { font-family: var(--font-data); }
+
+.text-display-lg {
+  font-family:     var(--font-brand);
+  font-size:       var(--text-display-lg-size);
+  font-weight:     var(--text-display-lg-weight);
+  line-height:     var(--text-display-lg-leading);
+  letter-spacing:  var(--text-display-lg-tracking);
+}
+.text-display-md {
+  font-family:     var(--font-brand);
+  font-size:       var(--text-display-md-size);
+  font-weight:     var(--text-display-md-weight);
+  line-height:     var(--text-display-md-leading);
+  letter-spacing:  var(--text-display-md-tracking);
+}
+.text-headline-lg {
+  font-family:     var(--font-brand);
+  font-size:       var(--text-headline-lg-size);
+  font-weight:     var(--text-headline-lg-weight);
+  line-height:     var(--text-headline-lg-leading);
+  letter-spacing:  var(--text-headline-lg-tracking);
+}
+.text-headline-md {
+  font-family:     var(--font-brand);
+  font-size:       var(--text-headline-md-size);
+  font-weight:     var(--text-headline-md-weight);
+  line-height:     var(--text-headline-md-leading);
+  letter-spacing:  var(--text-headline-md-tracking);
+}
+.text-headline-sm {
+  font-family:     var(--font-brand);
+  font-size:       var(--text-headline-sm-size);
+  font-weight:     var(--text-headline-sm-weight);
+  line-height:     var(--text-headline-sm-leading);
+  letter-spacing:  var(--text-headline-sm-tracking);
+}
+.text-body-lg {
+  font-family:     var(--font-data);
+  font-size:       var(--text-body-lg-size);
+  font-weight:     var(--text-body-lg-weight);
+  line-height:     var(--text-body-lg-leading);
+}
+.text-body-md {
+  font-family:     var(--font-data);
+  font-size:       var(--text-body-md-size);
+  font-weight:     var(--text-body-md-weight);
+  line-height:     var(--text-body-md-leading);
+}
+.text-body-sm {
+  font-family:     var(--font-data);
+  font-size:       var(--text-body-sm-size);
+  font-weight:     var(--text-body-sm-weight);
+  line-height:     var(--text-body-sm-leading);
+}
+.text-label-md {
+  font-family:     var(--font-data);
+  font-size:       var(--text-label-md-size);
+  font-weight:     var(--text-label-md-weight);
+  letter-spacing:  var(--text-label-md-tracking);
+  text-transform:  uppercase;
+}
+.text-data-lg {
+  font-family:     var(--font-data);
+  font-size:       var(--text-data-lg-size);
+  font-weight:     var(--text-data-lg-weight);
+  line-height:     var(--text-data-lg-leading);
+  letter-spacing:  var(--text-data-lg-tracking);
+}
+.text-data-sm {
+  font-family:     var(--font-data);
+  font-size:       var(--text-data-sm-size);
+  font-weight:     var(--text-data-sm-weight);
+  line-height:     var(--text-data-sm-leading);
+}
+.text-wordmark {
+  font-family:     var(--font-brand);
+  font-weight:     var(--text-wordmark-weight);
+  letter-spacing:  var(--text-wordmark-tracking);
+  text-transform:  lowercase;
+}
