@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meridian — Workbench Layout Sketches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1D232A;
+    --muted: #6B7280;
+    --ghost: #E5E7EB;
+    --canvas: #F4F3EF;
+    --white: #FFFFFF;
+    --primary: #1C2F4A;
+    --primary-soft: #C3D0E0;
+    --teal: #0E6B67;
+    --gold: #8B6A2B;
+    --red: #B33A2F;
+    --blue: #2C7BE5;
+    --annotation: #2C7BE5;
+    --zone-a: #EFF6FF;
+    --zone-b: #F0FDF4;
+    --zone-c: #FFFBEB;
+    --zone-d: #FFF1F2;
+    --zone-e: #F5F3FF;
+    --zone-f: #F0F9FF;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #EFEDE8;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 48px 40px 80px;
+  }
+
+  /* ── Page Header ── */
+  .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 56px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #D5D3CE;
+  }
+  .page-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .page-subtitle {
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .page-meta {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 72px;
+  }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+  .section-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: 40px;
+    margin-top: -12px;
+    margin-bottom: 20px;
+  }
+
+  /* ── Artboard ── */
+  .artboard {
+    background: white;
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 20px 60px rgba(0,0,0,0.04);
+    position: relative;
+    overflow: visible;
+  }
+  .artboard-caption {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  /* ── Wireframe primitives ── */
+  .wf-screen {
+    border: 1.5px solid #CBD5E1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #F8FAFC;
+    position: relative;
+  }
+  .wf-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--ghost);
+  }
+  .wf-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  /* ── Annotation system ── */
+  .anno-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .anno-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  /* Zone colors */
+  .z-nav    { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+  .z-top    { background: #F5F3FF; color: #6D28D9; border: 1px solid #DDD6FE; }
+  .z-hdr    { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
+  .z-kpi    { background: #F0FDF4; color: #15803D; border: 1px solid #BBF7D0; }
+  .z-grid   { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+  .z-detail { background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3; }
+  .z-cols   { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+
+  /* ── Sketch 1: Full Layout ── */
+  .layout-diagram {
+    display: flex;
+    height: 520px;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #F8FAFC;
+    position: relative;
+  }
+  .layout-sidebar {
+    width: 52px;
+    background: #132235;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0 10px;
+    gap: 6px;
+  }
+  .sidebar-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: #2E4768;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sidebar-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: #39B8AE;
+  }
+  .sidebar-item {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sidebar-item.active {
+    background: #2E4768;
+    box-shadow: 0 0 0 1px #39B8AE44;
+  }
+  .sidebar-item svg { opacity: 0.7; }
+  .sidebar-item.active svg { opacity: 1; }
+  .layout-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Topbar */
+  .layout-topbar {
+    height: 40px;
+    background: white;
+    border-bottom: 1px solid #E5E7EB;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .topbar-logo-text {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #1C2F4A;
+  }
+  .topbar-divider { width: 1px; height: 14px; background: #E5E7EB; }
+  .topbar-path { font-size: 9px; color: #9CA3AF; }
+  .topbar-spacer { flex: 1; }
+  .topbar-pill {
+    height: 22px;
+    border-radius: 5px;
+    background: #F4F3EF;
+    border: 1px solid #E5E7EB;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 9px;
+    color: #9CA3AF;
+  }
+  .notif-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #B33A2F;
+  }
+
+  /* Workbench header zone */
+  .layout-wb-header {
+    background: white;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 10px 14px 8px;
+    flex-shrink: 0;
+  }
+  .wb-title { font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; color: #1C2F4A; }
+  .wb-sub { font-size: 8px; color: #9CA3AF; margin-top: 1px; }
+  .filter-tabs { display: flex; gap: 4px; margin-top: 8px; }
+  .tab-pill {
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 500;
+    border: 1px solid #E5E7EB;
+    color: #6B7280;
+    background: #F9FAFB;
+  }
+  .tab-pill.active {
+    background: #1C2F4A;
+    color: white;
+    border-color: #1C2F4A;
+  }
+
+  /* KPI strip */
+  .layout-kpi {
+    background: #EFEEE8;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 8px 14px;
+    display: flex;
+    gap: 0;
+    flex-shrink: 0;
+  }
+  .kpi-cell {
+    flex: 1;
+    padding: 0 10px;
+    border-right: 1px solid #D5D9DE;
+  }
+  .kpi-cell:first-child { padding-left: 0; }
+  .kpi-cell:last-child { border-right: none; }
+  .kpi-lbl { font-size: 7px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #9CA3AF; }
+  .kpi-val { font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 700; color: #1D232A; letter-spacing: -0.02em; margin-top: 1px; }
+  .kpi-val.red { color: #B33A2F; }
+  .kpi-val.gold { color: #8B6A2B; }
+  .kpi-sub { font-size: 8px; color: #9CA3AF; }
+
+  /* Grid area */
+  .layout-grid-area {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .grid-col-header {
+    background: #1C2F4A;
+    display: flex;
+    padding: 6px 10px;
+    flex-shrink: 0;
+  }
+  .col-h {
+    flex-shrink: 0;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #C3D0E0;
+    padding: 0 4px;
+  }
+  .grid-body { flex: 1; overflow: auto; }
+  .route-group-header {
+    background: #EFEEE8;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-top: 1px solid #E5E7EB;
+    border-left: 3px solid #2E4768;
+  }
+  .route-lbl { font-size: 9px; font-weight: 700; color: #1C2F4A; letter-spacing: 0.06em; }
+  .route-sub { font-size: 8px; color: #9CA3AF; }
+  .badge { padding: 2px 6px; border-radius: 4px; font-size: 7px; font-weight: 700; letter-spacing: 0.1em; }
+  .badge-crit { background: #FBEEEC; color: #B33A2F; }
+  .badge-cau  { background: #FAF4E8; color: #8B6A2B; }
+  .badge-ok   { background: #E3F5F4; color: #0E6B67; }
+  .flight-row {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-bottom: 1px solid #F3F4F6;
+    border-left: 3px solid transparent;
+    font-size: 9px;
+    cursor: pointer;
+  }
+  .flight-row.critical { border-left-color: #B33A2F; background: #FFFAFA; }
+  .flight-row.caution  { border-left-color: #8B6A2B; background: #FFFDF7; }
+  .flight-row.healthy  { border-left-color: #0E6B67; background: white; }
+  .flight-row:hover { background: #F0F5FF !important; }
+  .signal-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .cell { flex-shrink: 0; padding: 0 4px; }
+  .cell.bold { font-weight: 600; color: #1C2F4A; }
+  .cell.dim { color: #9CA3AF; }
+  .cell.pos { color: #0E6B67; font-weight: 500; }
+  .cell.neg { color: #B33A2F; font-weight: 500; }
+  .cell.gold { color: #8B6A2B; font-weight: 500; }
+  .review-btn {
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #1C2F4A;
+    color: white;
+    font-size: 8px;
+    font-weight: 600;
+  }
+
+  /* ── Sketch 2: With Detail Panel ── */
+  .split-layout {
+    display: flex;
+    height: 560px;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #F8FAFC;
+  }
+  .split-sidebar { width: 52px; background: #132235; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding: 12px 0 10px; gap: 6px; }
+  .split-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .split-body { flex: 1; display: flex; overflow: hidden; }
+  .split-grid { width: 52%; border-right: 2px solid #E5E7EB; overflow: auto; flex-shrink: 0; }
+  .split-detail { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: white; }
+
+  /* Detail panel */
+  .detail-header {
+    background: linear-gradient(135deg, #2E4768 0%, #132235 100%);
+    padding: 14px 16px;
+    color: white;
+    flex-shrink: 0;
+  }
+  .detail-flight-lbl { font-size: 7px; letter-spacing: 0.2em; text-transform: uppercase; color: #C3D0E0; margin-bottom: 3px; }
+  .detail-flight-name { font-family: 'Manrope', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+  .detail-flight-sub { font-size: 8px; color: #C3D0E0; margin-top: 2px; }
+  .detail-mini-kpis { display: flex; margin-top: 10px; background: rgba(255,255,255,0.07); border-radius: 7px; padding: 8px 0; }
+  .mini-kpi { flex: 1; padding: 0 10px; border-right: 1px solid rgba(255,255,255,0.12); }
+  .mini-kpi:last-child { border-right: none; }
+  .mini-kpi-lbl { font-size: 7px; letter-spacing: 0.14em; text-transform: uppercase; color: #C3D0E0; }
+  .mini-kpi-val { font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; color: white; margin-top: 2px; }
+  .mini-kpi-sub { font-size: 7px; color: rgba(195,208,224,0.7); margin-top: 1px; }
+  .detail-tabs { display: flex; border-bottom: 1px solid #E5E7EB; background: white; flex-shrink: 0; }
+  .detail-tab { padding: 7px 12px; font-size: 9px; font-weight: 500; color: #9CA3AF; border-bottom: 2px solid transparent; cursor: pointer; }
+  .detail-tab.active { color: #1C2F4A; font-weight: 700; border-bottom-color: #1C2F4A; }
+  .detail-body { flex: 1; overflow: auto; padding: 12px 14px; }
+
+  /* Inventory table */
+  .inv-table-header { display: flex; padding: 5px 8px; background: #EFEEE8; border-radius: 6px 6px 0 0; }
+  .inv-col-h { font-size: 7px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #9CA3AF; }
+  .inv-row { display: flex; align-items: center; padding: 6px 8px; border-bottom: 1px solid #F3F4F6; background: white; font-size: 9px; }
+  .inv-row.modified { background: #EFF6FF; border-left: 2px solid #2C7BE5; }
+  .inv-cls { font-family: 'Manrope', sans-serif; font-size: 11px; font-weight: 700; color: #1C2F4A; }
+  .au-control { display: flex; align-items: center; gap: 3px; }
+  .au-btn {
+    width: 16px; height: 16px; border-radius: 3px;
+    border: 1px solid #E5E7EB;
+    background: #F9FAFB;
+    font-size: 10px; color: #374151;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .au-val { font-size: 10px; font-weight: 600; color: #1D232A; width: 20px; text-align: center; }
+  .fill-bar-wrap { height: 5px; border-radius: 3px; background: #F3F4F6; overflow: hidden; }
+  .fill-bar-inner { height: 100%; border-radius: 3px; }
+  .apply-btn { padding: 7px 14px; border-radius: 6px; background: #0E6B67; color: white; font-size: 9px; font-weight: 700; border: none; cursor: pointer; }
+  .propose-btn { padding: 7px 12px; border-radius: 6px; background: white; color: #374151; font-size: 9px; font-weight: 500; border: 1px solid #E5E7EB; cursor: pointer; }
+
+  /* ── Sketch 3: Column Map ── */
+  .col-map { display: flex; flex-direction: column; gap: 0; border: 1.5px solid #CBD5E1; border-radius: 10px; overflow: hidden; }
+  .col-map-header { background: #1C2F4A; display: flex; padding: 10px 20px; gap: 0; }
+  .col-map-row { display: flex; padding: 14px 20px; border-bottom: 1px solid #F3F4F6; align-items: flex-start; gap: 0; }
+  .col-map-row:last-child { border-bottom: none; }
+  .col-map-row:nth-child(odd) { background: white; }
+  .col-map-row:nth-child(even) { background: #FAFAFA; }
+  .col-group-bar {
+    padding: 6px 20px;
+    display: flex; align-items: center; gap: 8px;
+    background: #F4F3EF;
+    border-bottom: 1px solid #E5E7EB;
+  }
+  .col-group-name { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+  .col-group-line { flex: 1; height: 1px; background: #E5E7EB; }
+
+  /* ── Annotation callouts ── */
+  .callout-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .callout-card {
+    border-radius: 10px;
+    padding: 16px;
+    border: 1px solid #E5E7EB;
+    background: white;
+  }
+  .callout-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 8px;
+  }
+  .callout-title { font-size: 11px; font-weight: 600; color: #1D232A; margin-bottom: 4px; }
+  .callout-desc { font-size: 11px; color: #6B7280; line-height: 1.5; }
+
+  /* ── Flow diagram ── */
+  .flow-wrap { display: flex; align-items: center; gap: 0; justify-content: center; padding: 36px 0; }
+  .flow-box {
+    border-radius: 10px;
+    padding: 20px 24px;
+    text-align: center;
+    min-width: 160px;
+    position: relative;
+  }
+  .flow-icon { font-size: 24px; margin-bottom: 8px; }
+  .flow-title { font-size: 12px; font-weight: 700; color: #1D232A; margin-bottom: 4px; }
+  .flow-desc { font-size: 10px; color: #6B7280; line-height: 1.5; }
+  .flow-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 8px;
+    min-width: 60px;
+  }
+  .flow-arrow-line { width: 100%; height: 1.5px; background: #CBD5E1; }
+  .flow-arrow-label { font-size: 9px; color: #9CA3AF; margin-top: 4px; white-space: nowrap; }
+  .flow-arrow-head { width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 7px solid #CBD5E1; margin-top: -6px; margin-left: auto; }
+
+  /* Signal legend */
+  .signal-legend { display: flex; gap: 20px; align-items: center; padding: 12px 16px; background: #F9FAFB; border-radius: 8px; border: 1px solid #E5E7EB; }
+  .sig-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #374151; }
+  .sig-swatch { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* Divider */
+  .divider { height: 1px; background: #D5D3CE; margin: 48px 0; }
+
+  /* Responsive adjustments */
+  @media (max-width: 900px) {
+    body { padding: 24px 16px 60px; }
+    .callout-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Page Header ── -->
+<div class="page-header">
+  <div>
+    <div class="page-title">Meridian · Revenue Management System</div>
+    <div class="page-subtitle">Workbench<br/>Layout Sketches</div>
+  </div>
+  <div class="page-meta">
+    Screen: Analyst Workbench<br/>
+    Role: Analyst<br/>
+    Date: 31 Mar 2026<br/>
+    Status: For Review
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SKETCH 1 — Full Screen Layout (Grid View)                 -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">1</div>
+    <div class="section-title">Full Workbench — Grid View (no flight selected)</div>
+  </div>
+  <div class="section-desc">The default state: analyst sees their full portfolio across multiple departure dates, grouped by route.</div>
+
+  <div class="artboard">
+    <div class="artboard-caption">Sketch 1 of 3 — 1440px breakpoint</div>
+
+    <div class="layout-diagram">
+
+      <!-- Sidebar -->
+      <div class="layout-sidebar">
+        <div class="sidebar-logo"><div class="sidebar-dot"></div></div>
+        <!-- Nav icons (SVG stubs) -->
+        <div class="sidebar-item" title="Home">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C3D0E0" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="sidebar-item active" title="Workbench">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#39B8AE" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </div>
+        <div class="sidebar-item" title="Alerts">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C3D0E0" stroke-width="1.8"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>
+        </div>
+        <div class="sidebar-item" title="Forecast">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C3D0E0" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="sidebar-item" title="Market">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C3D0E0" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div class="sidebar-item" title="Reports">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C3D0E0" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="sidebar-item" title="Setup">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C3D0E0" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+      </div>
+
+      <!-- Main content -->
+      <div class="layout-main">
+
+        <!-- Top bar -->
+        <div class="layout-topbar">
+          <span class="topbar-logo-text">MERIDIAN</span>
+          <div class="topbar-divider"></div>
+          <span class="topbar-path">Workbench</span>
+          <div class="topbar-spacer"></div>
+          <div class="topbar-pill">
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Search flights, routes…
+          </div>
+          <div style="position:relative;display:flex;align-items:center;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <div style="position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:#B33A2F;border:1.5px solid white;"></div>
+          </div>
+          <div style="width:24px;height:24px;border-radius:50%;background:#2E4768;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#C3D0E0;">AR</div>
+        </div>
+
+        <!-- Workbench header -->
+        <div class="layout-wb-header">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;">
+            <div>
+              <div class="wb-title">Workbench</div>
+              <div class="wb-sub">Portfolio: KSA International · Analyst: Ashutosh R. · 11 flights · next 14 days</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <div style="height:24px;border-radius:5px;border:1px solid #E5E7EB;padding:0 9px;display:flex;align-items:center;gap:4px;background:#F9FAFB;">
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span style="font-size:9px;color:#374151;">01 Apr – 14 Apr</span>
+              </div>
+              <div style="height:24px;border-radius:5px;border:1px solid #E5E7EB;display:flex;overflow:hidden;">
+                <div style="padding:0 10px;display:flex;align-items:center;font-size:9px;background:#1C2F4A;color:white;">Grid</div>
+                <div style="padding:0 10px;display:flex;align-items:center;font-size:9px;color:#9CA3AF;">Timeline</div>
+              </div>
+            </div>
+          </div>
+          <div class="filter-tabs">
+            <div class="tab-pill active">All Routes <span style="background:rgba(255,255,255,0.2);border-radius:8px;padding:1px 5px;font-size:8px;">11</span></div>
+            <div class="tab-pill">RUH → DXB <span style="background:#F3F4F6;border-radius:8px;padding:1px 5px;font-size:8px;">5</span></div>
+            <div class="tab-pill">RUH → BOM <span style="background:#F3F4F6;border-radius:8px;padding:1px 5px;font-size:8px;">3</span></div>
+            <div class="tab-pill">RUH → CAI <span style="background:#F3F4F6;border-radius:8px;padding:1px 5px;font-size:8px;">3</span></div>
+          </div>
+        </div>
+
+        <!-- KPI strip -->
+        <div class="layout-kpi">
+          <div class="kpi-cell">
+            <div class="kpi-lbl">Flights</div>
+            <div class="kpi-val">11</div>
+            <div class="kpi-sub">next 14 days</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-lbl">Critical</div>
+            <div class="kpi-val red">5</div>
+            <div class="kpi-sub">need action</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-lbl">At Risk</div>
+            <div class="kpi-val gold">3</div>
+            <div class="kpi-sub">monitor closely</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-lbl">Avg Load Factor</div>
+            <div class="kpi-val">68.2%</div>
+            <div class="kpi-sub">−3.1 pt vs LY</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-lbl">Portfolio Revenue</div>
+            <div class="kpi-val">$430K</div>
+            <div class="kpi-sub">+1.8% vs LY</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-lbl">Forecast Gap</div>
+            <div class="kpi-val red">−187</div>
+            <div class="kpi-sub">pax across portfolio</div>
+          </div>
+          <div class="kpi-cell" style="border-right:none;">
+            <div class="kpi-lbl">Open Alerts</div>
+            <div class="kpi-val red">12</div>
+            <div class="kpi-sub">3 urgent</div>
+          </div>
+        </div>
+
+        <!-- Grid area -->
+        <div class="layout-grid-area">
+          <div class="grid-col-header">
+            <div class="col-h" style="width:18px;"></div>
+            <div class="col-h" style="width:48px;">Flight</div>
+            <div class="col-h" style="width:80px;">Date</div>
+            <div class="col-h" style="width:32px;">DTO</div>
+            <div class="col-h" style="width:60px;">Bkd / Cap</div>
+            <div class="col-h" style="width:64px;">LF / ΔLY</div>
+            <div class="col-h" style="width:66px;">Rev / Δ%</div>
+            <div class="col-h" style="width:52px;">Yield</div>
+            <div class="col-h" style="width:54px;">Own Fare</div>
+            <div class="col-h" style="width:62px;">Comp / Δ</div>
+            <div class="col-h" style="width:54px;">Fcst Gap</div>
+            <div class="col-h" style="width:54px;">7d Pickup</div>
+            <div class="col-h" style="width:32px;">⚑</div>
+            <div class="col-h" style="flex:1;"></div>
+          </div>
+          <div class="grid-body">
+            <!-- Route group: RUH → DXB -->
+            <div class="route-group-header">
+              <span style="font-size:9px;color:#9CA3AF;">▾</span>
+              <span class="route-lbl">RUH → DXB</span>
+              <span class="route-sub">· 5 departures</span>
+              <div style="flex:1;"></div>
+              <span class="badge badge-crit">2 CRITICAL</span>
+            </div>
+            <div class="flight-row healthy">
+              <div class="cell" style="width:18px;"><div class="signal-dot" style="background:#0E6B67;"></div></div>
+              <div class="cell bold" style="width:48px;">SV101</div>
+              <div class="cell" style="width:80px;">01 Apr <span style="color:#9CA3AF;">Wed</span></div>
+              <div class="cell dim" style="width:32px;">2d</div>
+              <div class="cell" style="width:60px;">168/174</div>
+              <div class="cell" style="width:64px;">96.6% <span class="pos">+3.2pt</span></div>
+              <div class="cell" style="width:66px;">$52.4K <span class="pos">+8.1%</span></div>
+              <div class="cell" style="width:52px;">$311</div>
+              <div class="cell" style="width:54px;">$649</div>
+              <div class="cell" style="width:62px;">$599 <span class="pos">+$50</span></div>
+              <div class="cell pos" style="width:54px;">+6 pax</div>
+              <div class="cell pos" style="width:54px;">+4 pax</div>
+              <div class="cell" style="width:32px;"><span style="color:#9CA3AF;font-size:8px;">—</span></div>
+              <div class="cell" style="flex:1;"><div class="review-btn">Review →</div></div>
+            </div>
+            <div class="flight-row caution">
+              <div class="cell" style="width:18px;"><div class="signal-dot" style="background:#8B6A2B;"></div></div>
+              <div class="cell bold" style="width:48px;">SV101</div>
+              <div class="cell" style="width:80px;">03 Apr <span style="color:#9CA3AF;">Fri</span></div>
+              <div class="cell dim" style="width:32px;">4d</div>
+              <div class="cell" style="width:60px;">142/174</div>
+              <div class="cell" style="width:64px;">81.6% <span class="pos">+2.3pt</span></div>
+              <div class="cell" style="width:66px;">$42.8K <span class="pos">+4.2%</span></div>
+              <div class="cell" style="width:52px;">$301</div>
+              <div class="cell" style="width:54px;">$449</div>
+              <div class="cell" style="width:62px;">$419 <span class="neg">−$30</span></div>
+              <div class="cell neg" style="width:54px;">−16 pax</div>
+              <div class="cell neg" style="width:54px;">−8 pax</div>
+              <div class="cell" style="width:32px;"><span class="badge badge-cau" style="font-size:7px;">2</span></div>
+              <div class="cell" style="flex:1;"><div class="review-btn">Review →</div></div>
+            </div>
+            <div class="flight-row critical">
+              <div class="cell" style="width:18px;"><div class="signal-dot" style="background:#B33A2F;"></div></div>
+              <div class="cell bold" style="width:48px;">SV103</div>
+              <div class="cell" style="width:80px;">04 Apr <span style="color:#9CA3AF;">Sat</span></div>
+              <div class="cell dim" style="width:32px;">5d</div>
+              <div class="cell" style="width:60px;">98/174</div>
+              <div class="cell" style="width:64px;">56.3% <span class="neg">−8.4pt</span></div>
+              <div class="cell" style="width:66px;">$28.9K <span class="neg">−11.2%</span></div>
+              <div class="cell" style="width:52px;">$295</div>
+              <div class="cell" style="width:54px;">$349</div>
+              <div class="cell" style="width:62px;">$299 <span class="neg">−$50</span></div>
+              <div class="cell neg" style="width:54px;">−32 pax</div>
+              <div class="cell neg" style="width:54px;">−18 pax</div>
+              <div class="cell" style="width:32px;"><span class="badge badge-crit" style="font-size:7px;">3</span></div>
+              <div class="cell" style="flex:1;"><div class="review-btn">Review →</div></div>
+            </div>
+            <div class="flight-row critical">
+              <div class="cell" style="width:18px;"><div class="signal-dot" style="background:#B33A2F;"></div></div>
+              <div class="cell bold" style="width:48px;">SV101</div>
+              <div class="cell" style="width:80px;">06 Apr <span style="color:#9CA3AF;">Mon</span></div>
+              <div class="cell dim" style="width:32px;">7d</div>
+              <div class="cell" style="width:60px;">88/174</div>
+              <div class="cell" style="width:64px;">50.6% <span class="neg">−5.1pt</span></div>
+              <div class="cell" style="width:66px;">$24.2K <span class="neg">−7.8%</span></div>
+              <div class="cell" style="width:52px;">$275</div>
+              <div class="cell" style="width:54px;">$299</div>
+              <div class="cell" style="width:62px;">$279 <span class="neg">−$20</span></div>
+              <div class="cell neg" style="width:54px;">−57 pax</div>
+              <div class="cell neg" style="width:54px;">−12 pax</div>
+              <div class="cell" style="width:32px;"><span class="badge badge-crit" style="font-size:7px;">1</span></div>
+              <div class="cell" style="flex:1;"><div class="review-btn">Review →</div></div>
+            </div>
+            <!-- Route group: RUH → BOM -->
+            <div class="route-group-header">
+              <span style="font-size:9px;color:#9CA3AF;">▾</span>
+              <span class="route-lbl">RUH → BOM</span>
+              <span class="route-sub">· 3 departures</span>
+              <div style="flex:1;"></div>
+              <span class="badge badge-crit">2 CRITICAL</span>
+            </div>
+            <div class="flight-row caution">
+              <div class="cell" style="width:18px;"><div class="signal-dot" style="background:#8B6A2B;"></div></div>
+              <div class="cell bold" style="width:48px;">SV201</div>
+              <div class="cell" style="width:80px;">02 Apr <span style="color:#9CA3AF;">Thu</span></div>
+              <div class="cell dim" style="width:32px;">3d</div>
+              <div class="cell" style="width:60px;">198/256</div>
+              <div class="cell" style="width:64px;">77.3% <span class="neg">−1.2pt</span></div>
+              <div class="cell" style="width:66px;">$68.4K <span class="pos">+2.1%</span></div>
+              <div class="cell" style="width:52px;">$345</div>
+              <div class="cell" style="width:54px;">$529</div>
+              <div class="cell" style="width:62px;">$479 <span class="neg">−$50</span></div>
+              <div class="cell neg" style="width:54px;">−22 pax</div>
+              <div class="cell neg" style="width:54px;">−6 pax</div>
+              <div class="cell" style="width:32px;"><span class="badge badge-cau" style="font-size:7px;">1</span></div>
+              <div class="cell" style="flex:1;"><div class="review-btn">Review →</div></div>
+            </div>
+            <!-- Route group: RUH → CAI -->
+            <div class="route-group-header">
+              <span style="font-size:9px;color:#9CA3AF;">▾</span>
+              <span class="route-lbl">RUH → CAI</span>
+              <span class="route-sub">· 3 departures</span>
+              <div style="flex:1;"></div>
+              <span class="badge badge-ok">All Healthy</span>
+            </div>
+            <div class="flight-row healthy">
+              <div class="cell" style="width:18px;"><div class="signal-dot" style="background:#0E6B67;"></div></div>
+              <div class="cell bold" style="width:48px;">SV301</div>
+              <div class="cell" style="width:80px;">01 Apr <span style="color:#9CA3AF;">Wed</span></div>
+              <div class="cell dim" style="width:32px;">2d</div>
+              <div class="cell" style="width:60px;">182/189</div>
+              <div class="cell" style="width:64px;">96.3% <span class="pos">+5.4pt</span></div>
+              <div class="cell" style="width:66px;">$44.2K <span class="pos">+12.3%</span></div>
+              <div class="cell" style="width:52px;">$243</div>
+              <div class="cell" style="width:54px;">$449</div>
+              <div class="cell" style="width:62px;">$499 <span class="pos">+$50</span></div>
+              <div class="cell pos" style="width:54px;">+7 pax</div>
+              <div class="cell pos" style="width:54px;">+8 pax</div>
+              <div class="cell" style="width:32px;"><span style="color:#9CA3AF;font-size:8px;">—</span></div>
+              <div class="cell" style="flex:1;"><div class="review-btn">Review →</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zone annotation legend -->
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center;">
+      <span style="font-size:10px;font-weight:600;color:#6B7280;margin-right:4px;">Zones:</span>
+      <span class="anno-tag z-nav">Left Nav — 7 modules</span>
+      <span class="anno-tag z-top">Top Bar — search · alerts · profile</span>
+      <span class="anno-tag z-hdr">Workbench Header — portfolio · date range · route tabs</span>
+      <span class="anno-tag z-kpi">KPI Strip — portfolio-level snapshot</span>
+      <span class="anno-tag z-grid">Flight Grid — grouped by route, one row per departure</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SKETCH 2 — Grid + Detail Panel                            -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">2</div>
+    <div class="section-title">Workbench — Row Selected, Detail Panel Open</div>
+  </div>
+  <div class="section-desc">Analyst clicks SV103 · 04 Apr (critical). The grid narrows and the detail panel slides in from the right.</div>
+
+  <div class="artboard">
+    <div class="artboard-caption">Sketch 2 of 3 — Split view state</div>
+
+    <div class="split-layout">
+      <!-- Sidebar -->
+      <div class="split-sidebar">
+        <div class="sidebar-logo"><div class="sidebar-dot"></div></div>
+        <div class="sidebar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C3D0E0" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <div class="sidebar-item active"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#39B8AE" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
+        <div class="sidebar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C3D0E0" stroke-width="1.8"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div>
+        <div class="sidebar-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C3D0E0" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      </div>
+
+      <div class="split-main">
+        <!-- Top bar with breadcrumb -->
+        <div class="layout-topbar">
+          <span class="topbar-logo-text">MERIDIAN</span>
+          <div class="topbar-divider"></div>
+          <span class="topbar-path">Workbench</span>
+          <span style="font-size:10px;color:#CBD5E1;margin:0 2px;">›</span>
+          <span style="font-size:10px;font-weight:600;color:#1C2F4A;">SV103 · RUH → DXB · 04 Apr</span>
+          <div class="topbar-spacer"></div>
+          <div class="topbar-pill"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg> Search…</div>
+        </div>
+
+        <!-- Body split -->
+        <div class="split-body">
+
+          <!-- Condensed grid -->
+          <div class="split-grid">
+            <!-- Mini filter tabs -->
+            <div style="padding:8px 10px;border-bottom:1px solid #E5E7EB;display:flex;gap:4px;align-items:center;background:white;flex-shrink:0;">
+              <div style="padding:3px 8px;border-radius:5px;font-size:8px;font-weight:600;background:#1C2F4A;color:white;">All</div>
+              <div style="padding:3px 8px;border-radius:5px;font-size:8px;color:#6B7280;background:#F9FAFB;border:1px solid #E5E7EB;">RUH → DXB</div>
+              <div style="padding:3px 8px;border-radius:5px;font-size:8px;color:#6B7280;background:#F9FAFB;border:1px solid #E5E7EB;">RUH → BOM</div>
+              <div style="padding:3px 8px;border-radius:5px;font-size:8px;color:#6B7280;background:#F9FAFB;border:1px solid #E5E7EB;">RUH → CAI</div>
+            </div>
+            <!-- Compact column header -->
+            <div style="background:#1C2F4A;display:flex;padding:5px 10px;">
+              <div style="width:14px;"></div>
+              <div style="width:46px;font-size:7px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#C3D0E0;">Flight</div>
+              <div style="width:60px;font-size:7px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#C3D0E0;">Date</div>
+              <div style="width:66px;font-size:7px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#C3D0E0;">LF / ΔLY</div>
+              <div style="width:62px;font-size:7px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#C3D0E0;">Rev / Δ%</div>
+              <div style="width:72px;font-size:7px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#C3D0E0;">Fare vs Comp</div>
+              <div style="width:46px;font-size:7px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#C3D0E0;">Fcst Gap</div>
+            </div>
+            <!-- Compact rows -->
+            <!-- RUH→DXB group -->
+            <div class="route-group-header" style="padding:4px 10px;">
+              <span style="font-size:8px;color:#9CA3AF;">▾</span>
+              <span class="route-lbl">RUH → DXB</span>
+              <div style="flex:1;"></div>
+              <span class="badge badge-crit" style="font-size:7px;">2 CRIT</span>
+            </div>
+            <div class="flight-row healthy" style="padding:4px 10px;">
+              <div style="width:14px;"><div class="signal-dot" style="background:#0E6B67;width:5px;height:5px;"></div></div>
+              <div style="width:46px;font-size:8px;font-weight:600;color:#1C2F4A;">SV101</div>
+              <div style="width:60px;font-size:8px;">01 Apr</div>
+              <div style="width:66px;font-size:8px;">96.6% <span style="color:#0E6B67;">+3.2pt</span></div>
+              <div style="width:62px;font-size:8px;">$52.4K <span style="color:#0E6B67;">+8.1%</span></div>
+              <div style="width:72px;font-size:8px;">$649 <span style="color:#0E6B67;">$599↑</span></div>
+              <div style="width:46px;font-size:8px;color:#0E6B67;">+6</div>
+            </div>
+            <div class="flight-row caution" style="padding:4px 10px;">
+              <div style="width:14px;"><div class="signal-dot" style="background:#8B6A2B;width:5px;height:5px;"></div></div>
+              <div style="width:46px;font-size:8px;font-weight:600;color:#1C2F4A;">SV101</div>
+              <div style="width:60px;font-size:8px;">03 Apr</div>
+              <div style="width:66px;font-size:8px;">81.6% <span style="color:#0E6B67;">+2.3pt</span></div>
+              <div style="width:62px;font-size:8px;">$42.8K <span style="color:#0E6B67;">+4.2%</span></div>
+              <div style="width:72px;font-size:8px;">$449 <span style="color:#B33A2F;">$419↓</span></div>
+              <div style="width:46px;font-size:8px;color:#B33A2F;">−16</div>
+            </div>
+            <!-- SELECTED ROW -->
+            <div style="display:flex;align-items:center;padding:5px 10px;border-bottom:1px solid #BFDBFE;background:#EFF6FF;border-left:3px solid #1C2F4A;outline:2px solid #1C2F4A;outline-offset:-2px;font-size:8px;">
+              <div style="width:14px;"><div class="signal-dot" style="background:#B33A2F;width:5px;height:5px;"></div></div>
+              <div style="width:46px;font-size:8px;font-weight:700;color:#1C2F4A;">SV103</div>
+              <div style="width:60px;font-size:8px;font-weight:600;">04 Apr ◀</div>
+              <div style="width:66px;font-size:8px;">56.3% <span style="color:#B33A2F;">−8.4pt</span></div>
+              <div style="width:62px;font-size:8px;">$28.9K <span style="color:#B33A2F;">−11.2%</span></div>
+              <div style="width:72px;font-size:8px;">$349 <span style="color:#B33A2F;">$299↓</span></div>
+              <div style="width:46px;font-size:8px;color:#B33A2F;">−32</div>
+            </div>
+            <div class="flight-row critical" style="padding:4px 10px;">
+              <div style="width:14px;"><div class="signal-dot" style="background:#B33A2F;width:5px;height:5px;"></div></div>
+              <div style="width:46px;font-size:8px;font-weight:600;color:#1C2F4A;">SV101</div>
+              <div style="width:60px;font-size:8px;">06 Apr</div>
+              <div style="width:66px;font-size:8px;">50.6% <span style="color:#B33A2F;">−5.1pt</span></div>
+              <div style="width:62px;font-size:8px;">$24.2K <span style="color:#B33A2F;">−7.8%</span></div>
+              <div style="width:72px;font-size:8px;">$299 <span style="color:#B33A2F;">$279↓</span></div>
+              <div style="width:46px;font-size:8px;color:#B33A2F;">−57</div>
+            </div>
+            <!-- RUH→BOM group -->
+            <div class="route-group-header" style="padding:4px 10px;">
+              <span style="font-size:8px;color:#9CA3AF;">▾</span>
+              <span class="route-lbl">RUH → BOM</span>
+              <div style="flex:1;"></div>
+              <span class="badge badge-crit" style="font-size:7px;">2 CRIT</span>
+            </div>
+            <div class="flight-row caution" style="padding:4px 10px;">
+              <div style="width:14px;"><div class="signal-dot" style="background:#8B6A2B;width:5px;height:5px;"></div></div>
+              <div style="width:46px;font-size:8px;font-weight:600;color:#1C2F4A;">SV201</div>
+              <div style="width:60px;font-size:8px;">02 Apr</div>
+              <div style="width:66px;font-size:8px;">77.3% <span style="color:#B33A2F;">−1.2pt</span></div>
+              <div style="width:62px;font-size:8px;">$68.4K <span style="color:#0E6B67;">+2.1%</span></div>
+              <div style="width:72px;font-size:8px;">$529 <span style="color:#B33A2F;">$479↓</span></div>
+              <div style="width:46px;font-size:8px;color:#B33A2F;">−22</div>
+            </div>
+            <div class="flight-row critical" style="padding:4px 10px;">
+              <div style="width:14px;"><div class="signal-dot" style="background:#B33A2F;width:5px;height:5px;"></div></div>
+              <div style="width:46px;font-size:8px;font-weight:600;color:#1C2F4A;">SV201</div>
+              <div style="width:60px;font-size:8px;">05 Apr</div>
+              <div style="width:66px;font-size:8px;">55.5% <span style="color:#B33A2F;">−12.3pt</span></div>
+              <div style="width:62px;font-size:8px;">$48.2K <span style="color:#B33A2F;">−14.1%</span></div>
+              <div style="width:72px;font-size:8px;">$429 <span style="color:#B33A2F;">$399↓</span></div>
+              <div style="width:46px;font-size:8px;color:#B33A2F;">−58</div>
+            </div>
+            <!-- RUH→CAI -->
+            <div class="route-group-header" style="padding:4px 10px;">
+              <span style="font-size:8px;color:#9CA3AF;">▾</span>
+              <span class="route-lbl">RUH → CAI</span>
+              <div style="flex:1;"></div>
+              <span class="badge badge-ok" style="font-size:7px;">Healthy</span>
+            </div>
+            <div class="flight-row healthy" style="padding:4px 10px;">
+              <div style="width:14px;"><div class="signal-dot" style="background:#0E6B67;width:5px;height:5px;"></div></div>
+              <div style="width:46px;font-size:8px;font-weight:600;color:#1C2F4A;">SV301</div>
+              <div style="width:60px;font-size:8px;">01 Apr</div>
+              <div style="width:66px;font-size:8px;">96.3% <span style="color:#0E6B67;">+5.4pt</span></div>
+              <div style="width:62px;font-size:8px;">$44.2K <span style="color:#0E6B67;">+12.3%</span></div>
+              <div style="width:72px;font-size:8px;">$449 <span style="color:#0E6B67;">$499↑</span></div>
+              <div style="width:46px;font-size:8px;color:#0E6B67;">+7</div>
+            </div>
+          </div>
+
+          <!-- Detail panel -->
+          <div class="split-detail">
+            <div class="detail-header">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+                <div>
+                  <div class="detail-flight-lbl">Flight Detail</div>
+                  <div class="detail-flight-name">SV103 · RUH → DXB</div>
+                  <div class="detail-flight-sub">04 Apr 2026 (Sat) · 14:15 – 16:30 · 174 seats · Boeing 738</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="badge badge-crit" style="font-size:8px;padding:3px 8px;">CRITICAL</span>
+                  <div style="width:22px;height:22px;border-radius:5px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:12px;color:white;cursor:pointer;">×</div>
+                </div>
+              </div>
+              <div class="detail-mini-kpis">
+                <div class="mini-kpi">
+                  <div class="mini-kpi-lbl">Load Factor</div>
+                  <div class="mini-kpi-val">56.3%</div>
+                  <div class="mini-kpi-sub">−8.4 pt vs LY</div>
+                </div>
+                <div class="mini-kpi">
+                  <div class="mini-kpi-lbl">Revenue</div>
+                  <div class="mini-kpi-val">$28.9K</div>
+                  <div class="mini-kpi-sub">−11.2% vs LY</div>
+                </div>
+                <div class="mini-kpi">
+                  <div class="mini-kpi-lbl">Fcst Gap</div>
+                  <div class="mini-kpi-val">−32 pax</div>
+                  <div class="mini-kpi-sub">behind model</div>
+                </div>
+                <div class="mini-kpi">
+                  <div class="mini-kpi-lbl">7d Pickup</div>
+                  <div class="mini-kpi-val">−18 pax</div>
+                  <div class="mini-kpi-sub">below pace</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-tabs">
+              <div class="detail-tab active">Inventory &amp; Auth</div>
+              <div class="detail-tab">Performance</div>
+              <div class="detail-tab">Market</div>
+              <div class="detail-tab">Forecast</div>
+            </div>
+
+            <div class="detail-body">
+              <!-- Alert context -->
+              <div style="background:#FBEEEC;border:1px solid #F9C4BD;border-radius:7px;padding:9px 11px;margin-bottom:12px;display:flex;gap:7px;align-items:flex-start;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B33A2F" stroke-width="2" style="flex-shrink:0;margin-top:1px;"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div style="font-size:9px;color:#B33A2F;line-height:1.5;">Competitor pricing is <strong>$50 below</strong> your lowest open fare. Consider opening lower classes or adjusting AU to close the −32 pax demand gap.</div>
+              </div>
+
+              <!-- Inventory table -->
+              <div class="inv-table-header">
+                <div class="inv-col-h" style="width:36px;">Class</div>
+                <div class="inv-col-h" style="width:80px;">Auth (AU)</div>
+                <div class="inv-col-h" style="width:52px;">Booked</div>
+                <div class="inv-col-h" style="width:44px;">Avail</div>
+                <div class="inv-col-h" style="width:72px;">Fill</div>
+                <div class="inv-col-h" style="width:44px;">Fare</div>
+                <div class="inv-col-h" style="flex:1;"></div>
+              </div>
+              <!-- Class rows -->
+              <div class="inv-row">
+                <div style="width:36px;" class="inv-cls">Y</div>
+                <div style="width:80px;" class="au-control">
+                  <div class="au-btn">−</div><div class="au-val">10</div><div class="au-btn">+</div>
+                </div>
+                <div style="width:52px;font-size:9px;color:#374151;">9</div>
+                <div style="width:44px;font-size:9px;color:#0E6B67;font-weight:600;">1</div>
+                <div style="width:72px;"><div class="fill-bar-wrap"><div class="fill-bar-inner" style="width:90%;background:#B33A2F;"></div></div><div style="font-size:7px;color:#9CA3AF;margin-top:1px;">90%</div></div>
+                <div style="width:44px;font-size:9px;color:#9CA3AF;">$1162</div>
+                <div style="flex:1;"></div>
+              </div>
+              <div class="inv-row modified">
+                <div style="width:36px;" class="inv-cls">W</div>
+                <div style="width:80px;" class="au-control">
+                  <div class="au-btn">−</div><div class="au-val" style="color:#2C7BE5;">26</div><div class="au-btn">+</div>
+                </div>
+                <div style="width:52px;font-size:9px;color:#374151;">17</div>
+                <div style="width:44px;font-size:9px;color:#8B6A2B;font-weight:600;">9</div>
+                <div style="width:72px;"><div class="fill-bar-wrap"><div class="fill-bar-inner" style="width:65%;background:#8B6A2B;"></div></div><div style="font-size:7px;color:#9CA3AF;margin-top:1px;">65%</div></div>
+                <div style="width:44px;font-size:9px;color:#9CA3AF;">$524</div>
+                <div style="flex:1;"><span style="font-size:8px;font-weight:700;color:#2C7BE5;background:#EFF6FF;padding:2px 6px;border-radius:8px;">Modified</span></div>
+              </div>
+              <div class="inv-row modified">
+                <div style="width:36px;" class="inv-cls">S</div>
+                <div style="width:80px;" class="au-control">
+                  <div class="au-btn">−</div><div class="au-val" style="color:#2C7BE5;">15</div><div class="au-btn">+</div>
+                </div>
+                <div style="width:52px;font-size:9px;color:#374151;">7</div>
+                <div style="width:44px;font-size:9px;color:#0E6B67;font-weight:600;">8</div>
+                <div style="width:72px;"><div class="fill-bar-wrap"><div class="fill-bar-inner" style="width:47%;background:#0E6B67;"></div></div><div style="font-size:7px;color:#9CA3AF;margin-top:1px;">47%</div></div>
+                <div style="width:44px;font-size:9px;color:#9CA3AF;">$449</div>
+                <div style="flex:1;"><span style="font-size:8px;font-weight:700;color:#2C7BE5;background:#EFF6FF;padding:2px 6px;border-radius:8px;">Modified</span></div>
+              </div>
+              <div class="inv-row">
+                <div style="width:36px;" class="inv-cls">Q</div>
+                <div style="width:80px;" class="au-control">
+                  <div class="au-btn">−</div><div class="au-val">35</div><div class="au-btn">+</div>
+                </div>
+                <div style="width:52px;font-size:9px;color:#374151;">29</div>
+                <div style="width:44px;font-size:9px;color:#8B6A2B;font-weight:600;">6</div>
+                <div style="width:72px;"><div class="fill-bar-wrap"><div class="fill-bar-inner" style="width:83%;background:#8B6A2B;"></div></div><div style="font-size:7px;color:#9CA3AF;margin-top:1px;">83%</div></div>
+                <div style="width:44px;font-size:9px;color:#9CA3AF;">$638</div>
+                <div style="flex:1;"></div>
+              </div>
+              <!-- Actions -->
+              <div style="display:flex;gap:8px;margin-top:12px;align-items:center;">
+                <button class="apply-btn">Apply Changes</button>
+                <button class="propose-btn">Propose Override</button>
+                <div style="flex:1;"></div>
+                <div style="font-size:8px;color:#9CA3AF;">Changes logged · Audit trail →</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zone labels -->
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center;">
+      <span style="font-size:10px;font-weight:600;color:#6B7280;margin-right:4px;">Zones:</span>
+      <span class="anno-tag z-grid">Grid narrows to ~52% width</span>
+      <span class="anno-tag z-detail">Detail panel slides in from right</span>
+      <span class="anno-tag" style="background:#EFF6FF;color:#2C7BE5;border:1px solid #BFDBFE;">Breadcrumb updates to selected flight</span>
+      <span class="anno-tag" style="background:#FFFBEB;color:#B45309;border:1px solid #FDE68A;">Modified AU cells show blue highlight + badge</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SKETCH 3 — Column Map (what each grid column means)       -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">3</div>
+    <div class="section-title">Grid Column Map — What Each Column Shows</div>
+  </div>
+  <div class="section-desc">Each row in the flight grid is a single flight departure. These are the data columns proposed for that row.</div>
+
+  <div class="artboard">
+    <div class="artboard-caption">Sketch 3 of 3 — Data column reference</div>
+    <div class="col-map">
+      <!-- Header -->
+      <div class="col-map-header" style="gap:0;">
+        <div style="width:120px;font-size:8px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#C3D0E0;">Column</div>
+        <div style="width:100px;font-size:8px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#C3D0E0;">Example</div>
+        <div style="flex:1;font-size:8px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#C3D0E0;">What it tells the analyst</div>
+        <div style="width:100px;font-size:8px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#C3D0E0;">Data Group</div>
+      </div>
+
+      <!-- Flight Info Group -->
+      <div class="col-group-bar"><div class="col-group-name" style="color:#1C2F4A;">Flight Identity</div><div class="col-group-line"></div></div>
+      <div class="col-map-row">
+        <div style="width:120px;font-size:11px;font-weight:600;color:#1D232A;">Signal</div>
+        <div style="width:100px;"><div class="signal-dot" style="background:#B33A2F;display:inline-block;"></div></div>
+        <div style="flex:1;font-size:11px;color:#6B7280;line-height:1.5;">Colour-coded dot (Critical / At Risk / Healthy) computed from a composite of LF gap, forecast gap, and pickup trend. Row background tinted accordingly.</div>
+        <div style="width:100px;"><span class="anno-tag z-grid">Identity</span></div>
+      </div>
+      <div class="col-map-row">
+        <div style="width:120px;font-size:11px;font-weight:600;color:#1D232A;">Flight #</div>
+        <div style="width:100px;font-size:11px;color:#1C2F4A;font-weight:600;">SV103</div>
+        <div style="flex:1;font-size:11px;color:#6B7280;">Carrier + flight number. Rows with the same flight number on different dates are separate rows.</div>
+        <div style="width:100px;"><span class="anno-tag z-grid">Identity</span></div>
+      </div>
+      <div class="col-map-row">
+        <div style="width:120px;font-size:11px;font-weight:600;color:#1D232A;">Date · DoW</div>
+        <div style="width:100px;font-size:11px;color:#1D232A;">04 Apr <span style="color:#9CA3AF;">Sat</span></div>
+        <div style="flex:1;font-size:11px;color:#6B7280;">Departure date and day of week. Helps catch weekend vs weekday demand patterns at a glance.</div>
+        <div style="width:100px;"><span class="anno-tag z-grid">Identity</span></div>
+      </div>
+      <div class="col-map-row">
+        <div style="width:120px;font-size:11px;font-weight:600;color:#1D232A;">DTO</div>
+        <div style="width:100px;font-size:11px;color:#9CA3AF;">5d</div>
+        <div style="flex:1;font-size:11px;color:#6B7280;">Days to departure. Contextualises all the other metrics — a −32 gap at 5 days out is far more urgent than at 60 days out.</div>
+        <div style="width:100px;"><span class="anno-tag z-grid">Identity</span></div>
+      </div>
+
+      <!-- Performance Group -->
+      <div class="col-group-bar"><div class="col-group-name" style="color:#1C2F4A;">Performance</div><div class="col-group-line"></div></div>
+      <div class="col-map-row">
+        <div style="width:120px;font-size:11px;font-weight:600;color:#1D232A;">Bkd / Cap</div>
+        <div style="width:100px;font-size:11px;color:#1D232A;">98 / 174</div>
+        <div style="flex:1;font-size:11px;color:#6B7280;">Seats booked vs total seat capacity. Gives raw count context alongside the percentage.</div>
+        <div style="width:100px;"><span class="anno-tag z-kpi">Performance</span></div>
+      </div>
+      <div class="col-map-row">
+        <div style="width:120px;font-size:11px;font-weight:600;color:#1D232A;">LF · ΔLY</div>
+        <div style="width:100px;font-size:11px;color:#1D232A;">56.3% <span style="color:#B33A2F;font-size:10px;">−8.4pt</span></div>
+        <div style="flex:1;font-size:11px;color:#6B7280;">Load factor today, plus the change vs the same flight same date last year. The delta is the key diagnostic signal.</div>
+        <div style="width:100px;"><span class="anno-tag z-kpi">Performance</span></div>
+      </div>
+      <div class="col-map-row">
+        <div style="width:120px;font-size:11px;font-weight:600;color:#1D232A;">Revenue · Δ%</div>
+        <div style="width:100px;font-size:11px;color:#1D232A;">$28.9K <span style="color:#B33A2F;font-size:10px;">−11.2%</span></div>
+        <div style="flex:1;font-size:11px;color:#6B7280;">Revenue booked to date, and change vs LY. Tells if revenue trajectory is healthy independent of load factor.</div>
+        <div style="width:100px;"><span class="anno-tag z-kpi">Performance</span></div>
+      </div>
+      <div class="col-map-row">
+        <div style="width:120px;font-size:11px;font-weight:600;color:#1D232A;">Yield · ΔLY</div>
+        <div style="width:100px;font-size:11px;color:#1D232A;">$295 <span style="color:#9CA3AF;font-size:10px;">−1.2%</span></div>
+        <div style="flex:1;font-size:11px;color:#6B7280;">Revenue per passenger flown vs last year. High LF with declining yield signals a price-mix problem.</div>
+        <div style="width:100px;"><span class="anno-tag z-kpi">Performance</span></div>
+      </div>
+
+      <!-- Market Group -->
+      <div class="col-group-bar"><div class="col-group-name" style="color:#1C2F4A;">Market</div><div class="col-group-line"></div></div>
+      <div class="col-map-row">
+        <div style="width:120px;font-size:11px;font-weight:600;color:#1D232A;">Own Fare</div>
+        <div style="width:100px;font-size:11px;color:#1D232A;">$349</div>
+        <div style="flex:1;font-size:11px;color:#6B7280;">Lowest publicly available fare currently offered by this flight across all booking classes.</div>
+        <div style="width:100px;"><span class="anno-tag z-cols">Market</span></div>
+      </div>
+      <div class="col-map-row">
+        <div style="width:120px;font-size:11px;font-weight:600;color:#1D232A;">Comp Fare · Δ</div>
+        <div style="width:100px;font-size:11px;color:#1D232A;">$299 <span style="color:#B33A2F;font-size:10px;">−$50</span></div>
+        <div style="flex:1;font-size:11px;color:#6B7280;">Lowest competitor fare on the same OD pair. Delta vs own fare shown in red (cheaper) or green (more expensive). Drives pricing and availability decisions.</div>
+        <div style="width:100px;"><span class="anno-tag z-cols">Market</span></div>
+      </div>
+
+      <!-- Forecast & Demand Group -->
+      <div class="col-group-bar"><div class="col-group-name" style="color:#1C2F4A;">Forecast &amp; Demand</div><div class="col-group-line"></div></div>
+      <div class="col-map-row">
+        <div style="width:120px;font-size:11px;font-weight:600;color:#1D232A;">Fcst · Gap</div>
+        <div style="width:100px;font-size:11px;color:#1D232A;">130 <span style="color:#B33A2F;font-size:10px;">−32</span></div>
+        <div style="flex:1;font-size:11px;color:#6B7280;">Model forecast demand for this departure. Gap = forecast minus current bookings. Negative gap = behind forecast pace and likely requires action.</div>
+        <div style="width:100px;"><span class="anno-tag z-detail">Forecast</span></div>
+      </div>
+      <div class="col-map-row">
+        <div style="width:120px;font-size:11px;font-weight:600;color:#1D232A;">7d Pickup</div>
+        <div style="width:100px;font-size:11px;color:#B33A2F;">−18 pax</div>
+        <div style="flex:1;font-size:11px;color:#6B7280;">Net new bookings made in the last 7 days. Negative pickup is the earliest signal of deteriorating demand before it shows up in LF.</div>
+        <div style="width:100px;"><span class="anno-tag z-detail">Forecast</span></div>
+      </div>
+
+      <!-- Action Group -->
+      <div class="col-group-bar"><div class="col-group-name" style="color:#1C2F4A;">Action</div><div class="col-group-line"></div></div>
+      <div class="col-map-row" style="border-bottom:none;">
+        <div style="width:120px;font-size:11px;font-weight:600;color:#1D232A;">Alerts · Action</div>
+        <div style="width:100px;"><span class="badge badge-crit" style="font-size:9px;">3</span></div>
+        <div style="flex:1;font-size:11px;color:#6B7280;">Alert count badge + Review → button that opens the Detail Panel for inventory adjustments, forecast inputs, and market context.</div>
+        <div style="width:100px;"><span class="anno-tag z-top">Action</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- INTERACTION FLOW                                          -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">4</div>
+    <div class="section-title">Analyst Interaction Flow</div>
+  </div>
+  <div class="section-desc">The core working loop in the Workbench — from portfolio scan to inventory action.</div>
+
+  <div class="artboard">
+    <div class="flow-wrap">
+      <div class="flow-box" style="background:#EFF6FF;border:1.5px solid #BFDBFE;">
+        <div class="flow-icon">📋</div>
+        <div class="flow-title">Scan Portfolio</div>
+        <div class="flow-desc">KPI strip shows portfolio health. Signal dots in the grid draw the eye to problems.</div>
+      </div>
+      <div class="flow-arrow">
+        <div style="display:flex;align-items:center;">
+          <div class="flow-arrow-line" style="width:40px;"></div>
+          <div class="flow-arrow-head"></div>
+        </div>
+        <div class="flow-arrow-label">spot critical</div>
+      </div>
+      <div class="flow-box" style="background:#FFF1F2;border:1.5px solid #FECDD3;">
+        <div class="flow-icon">🔴</div>
+        <div class="flow-title">Identify Issue</div>
+        <div class="flow-desc">Row columns show LF gap, forecast miss, weak pickup, and competitor undercutting.</div>
+      </div>
+      <div class="flow-arrow">
+        <div style="display:flex;align-items:center;">
+          <div class="flow-arrow-line" style="width:40px;"></div>
+          <div class="flow-arrow-head"></div>
+        </div>
+        <div class="flow-arrow-label">click row</div>
+      </div>
+      <div class="flow-box" style="background:#F5F3FF;border:1.5px solid #DDD6FE;">
+        <div class="flow-icon">🔍</div>
+        <div class="flow-title">Inspect Detail</div>
+        <div class="flow-desc">Detail panel opens. Tabs for Inventory, Performance curve, Market fares, Forecast model.</div>
+      </div>
+      <div class="flow-arrow">
+        <div style="display:flex;align-items:center;">
+          <div class="flow-arrow-line" style="width:40px;"></div>
+          <div class="flow-arrow-head"></div>
+        </div>
+        <div class="flow-arrow-label">adjust AU</div>
+      </div>
+      <div class="flow-box" style="background:#F0FDF4;border:1.5px solid #BBF7D0;">
+        <div class="flow-icon">✅</div>
+        <div class="flow-title">Take Action</div>
+        <div class="flow-desc">Adjust inventory class authorizations. Apply changes or propose override for manager approval.</div>
+      </div>
+      <div class="flow-arrow">
+        <div style="display:flex;align-items:center;">
+          <div class="flow-arrow-line" style="width:40px;"></div>
+          <div class="flow-arrow-head"></div>
+        </div>
+        <div class="flow-arrow-label">next flight</div>
+      </div>
+      <div class="flow-box" style="background:#FFFBEB;border:1.5px solid #FDE68A;">
+        <div class="flow-icon">🔁</div>
+        <div class="flow-title">Continue Portfolio</div>
+        <div class="flow-desc">Grid stays open. Move to next critical row. Same loop without leaving the screen.</div>
+      </div>
+    </div>
+
+    <!-- Signal legend -->
+    <div style="margin-top:24px;">
+      <div style="font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#9CA3AF;margin-bottom:10px;">Signal Legend</div>
+      <div class="signal-legend">
+        <div class="sig-item"><div class="sig-swatch" style="background:#B33A2F;"></div><strong>Critical</strong> — LF severely below pace, large forecast miss, or negative pickup. Immediate action likely needed.</div>
+        <div class="sig-item"><div class="sig-swatch" style="background:#8B6A2B;"></div><strong>At Risk</strong> — Mild underperformance or early warning signals. Monitor and consider action.</div>
+        <div class="sig-item"><div class="sig-swatch" style="background:#0E6B67;"></div><strong>Healthy</strong> — On pace or ahead of forecast. No action required.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div style="text-align:center;padding-top:20px;padding-bottom:20px;font-size:11px;color:#9CA3AF;letter-spacing:0.08em;">
+  Meridian · Workbench Layout Sketches · v0.1 · For Review · 31 Mar 2026
+</div>
+
+</body>
+</html>

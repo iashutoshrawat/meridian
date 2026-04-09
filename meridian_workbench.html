@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian – Workbench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy-deep:   #0d1b2e;
+    --navy-mid:    #1a2f47;
+    --navy-light:  #243d57;
+    --teal-bright: #7edce2;
+    --teal-mid:    #4a9fb5;
+    --teal-deep:   #2d6b7a;
+    --teal-tint:   #e0f7f8;
+    --cream:       #f5f7f9;
+    --white:       #ffffff;
+    --muted:       #e2e7ec;
+    --dim:         #eef1f4;
+    --neutral:     #64748b;
+    --neutral-lt:  #94a3b8;
+    --pos:         #0b6a66;
+    --pos-lt:      #d4f5f3;
+    --neg:         #b91c1c;
+    --neg-lt:      #fde8e8;
+    --warn:        #92610a;
+    --warn-lt:     #fef3cd;
+    --font-brand:  'Manrope', sans-serif;
+    --font-data:   'Inter', sans-serif;
+  }
+
+  html, body { height: 100%; background: var(--cream); }
+  .app-shell { display: flex; height: 100vh; overflow: hidden; font-family: var(--font-data); }
+
+  /* ── Sidebar ─────────────────────────────────────────────────── */
+  .sidebar {
+    width: 56px; min-width: 56px; height: 100vh;
+    background: var(--navy-deep);
+    display: flex; flex-direction: column; align-items: center;
+    position: relative; z-index: 10;
+  }
+  .sidebar-logo { height: 56px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .sidebar-nav { display: flex; flex-direction: column; width: 100%; flex: 1; padding-top: 4px; }
+  .nav-item {
+    position: relative; width: 56px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: rgba(255,255,255,0.35); transition: background 0.15s;
+  }
+  .nav-item:hover { background: var(--navy-mid); color: rgba(255,255,255,0.7); }
+  .nav-item.active { background: var(--navy-light); color: #fff; }
+  .nav-item.active::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--teal-bright); border-radius: 0 2px 2px 0;
+  }
+  .nav-item .badge {
+    position: absolute; top: 8px; right: 10px;
+    width: 6px; height: 6px; background: var(--neg); border-radius: 50%;
+    border: 1.5px solid var(--navy-deep);
+  }
+  .sidebar-bottom {
+    width: 100%; display: flex; flex-direction: column; align-items: center;
+    padding-bottom: 12px; gap: 4px;
+  }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--navy-light);
+    border: 2px solid var(--teal-mid); display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 500; color: #fff; cursor: pointer; margin-top: 4px;
+  }
+
+  /* ── Main ────────────────────────────────────────────────────── */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+
+  /* ── Header ──────────────────────────────────────────────────── */
+  .header-bar {
+    height: 48px; min-height: 48px; background: var(--white);
+    border-bottom: 1px solid var(--dim);
+    display: flex; align-items: center; padding: 0 20px; flex-shrink: 0;
+  }
+  .header-title { font-family: var(--font-brand); font-size: 16px; font-weight: 600; color: var(--navy-deep); letter-spacing: -0.01em; }
+  .header-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .last-updated { font-size: 11px; color: var(--neutral-lt); white-space: nowrap; }
+  .vdivider { width: 1px; height: 16px; background: var(--muted); flex-shrink: 0; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px;
+    background: transparent; border: 1px solid var(--muted); border-radius: 8px;
+    font-family: var(--font-data); font-size: 12px; color: var(--navy-deep); cursor: pointer;
+    white-space: nowrap; transition: background 0.12s;
+  }
+  .btn-ghost:hover { background: var(--cream); border-color: #c5cdd6; }
+  .portfolio-chip {
+    display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px;
+    background: var(--teal-tint); border-radius: 8px;
+    font-family: var(--font-brand); font-size: 12px; font-weight: 600; color: var(--teal-deep); cursor: pointer;
+  }
+
+  /* ── Filter Bar ──────────────────────────────────────────────── */
+  .filter-bar {
+    height: 44px; min-height: 44px; background: var(--white); border-bottom: 1px solid var(--muted);
+    display: flex; align-items: center; padding: 0 16px; gap: 8px; flex-shrink: 0;
+  }
+  .date-chip {
+    display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px;
+    background: var(--white); border: 1px solid var(--muted); border-radius: 8px;
+    font-size: 12px; color: var(--navy-deep); white-space: nowrap; min-width: 180px;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .date-chip:hover { border-color: #c5cdd6; }
+  .filter-icon { color: var(--neutral); flex-shrink: 0; }
+  .filter-expression {
+    flex: 1; min-width: 0; height: 32px; padding: 0 10px;
+    background: var(--white); border: 1.5px solid var(--teal-mid); border-radius: 8px;
+    font-size: 12px; color: var(--navy-deep);
+    display: flex; align-items: center; gap: 4px; cursor: text; overflow: hidden;
+  }
+  .expr-token {
+    display: inline-flex; align-items: center; height: 20px; padding: 0 6px;
+    background: var(--teal-tint); color: var(--teal-deep); border-radius: 4px;
+    font-size: 11px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  }
+  .expr-op  { color: var(--neutral-lt); font-style: italic; font-size: 11px; white-space: nowrap; flex-shrink: 0; }
+  .expr-val { color: var(--navy-deep); font-size: 12px; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
+  .expr-kw  { color: var(--neutral); font-size: 11px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+  .expr-cursor { width: 1.5px; height: 14px; background: var(--teal-mid); animation: blink 1s step-end infinite; flex-shrink: 0; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .btn-apply {
+    height: 30px; padding: 0 14px; background: var(--navy-deep); border: none;
+    border-radius: 8px; font-family: var(--font-data); font-size: 12px; font-weight: 500;
+    color: #fff; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: background 0.12s;
+  }
+  .btn-apply:hover { background: var(--navy-mid); }
+  .filter-right { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .icon-btn {
+    width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+    border-radius: 6px; border: 1px solid var(--muted); background: transparent;
+    cursor: pointer; color: var(--neutral); transition: background 0.12s;
+  }
+  .icon-btn:hover { background: var(--cream); }
+  .btn-export {
+    height: 30px; padding: 0 12px; background: var(--teal-mid); border: none;
+    border-radius: 8px; font-family: var(--font-data); font-size: 12px; font-weight: 500;
+    color: #fff; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: background 0.12s;
+  }
+  .btn-export:hover { background: var(--teal-deep); }
+
+  /* ── Table ───────────────────────────────────────────────────── */
+  .table-wrap { flex: 1; overflow-y: auto; overflow-x: auto; background: var(--cream); }
+
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 1300px; }
+
+  /* Column widths — total ~1290px, fills 1440px - 56px sidebar */
+  col.c-sig    { width: 18px; }
+  col.c-exp    { width: 28px; }
+  col.c-flight { width: 84px; }
+  col.c-sector { width: 76px; }
+  col.c-dow    { width: 34px; }
+  col.c-date   { width: 58px; }
+  col.c-ndo    { width: 38px; }
+  col.c-caplid { width: 78px; }
+  col.c-bkd    { width: 42px; }
+  col.c-lf     { width: 112px; }
+  col.c-sell   { width: 86px; }
+  col.c-rev    { width: 68px; }
+  col.c-avgf   { width: 58px; }
+  col.c-p1d    { width: 40px; }
+  col.c-p3d    { width: 42px; }
+  col.c-p7d    { width: 48px; }
+  col.c-w1     { width: 60px; }
+  col.c-sdly   { width: 70px; }
+  col.c-fcst   { width: 58px; }
+  col.c-comp   { width: 100px; }
+  col.c-alerts { width: 46px; }
+  col.c-action { width: 50px; }
+
+  /* Column headers */
+  thead tr { height: 28px; background: var(--white); position: sticky; top: 0; z-index: 5; }
+  thead th {
+    font-family: var(--font-data); font-size: 10px; font-weight: 500;
+    letter-spacing: 0.07em; text-transform: uppercase; color: var(--neutral-lt);
+    padding: 0 5px; text-align: left; border-bottom: 1px solid var(--muted);
+    white-space: nowrap; background: var(--white);
+  }
+  thead th.r { text-align: right; }
+
+  /* Subtle column group separators */
+  .gs { border-left: 1px solid var(--dim) !important; }
+  thead th.gs { border-left: 1px solid var(--muted) !important; }
+
+  /* ── Route Group Header ──────────────────────────────────────── */
+  tr.group-header td {
+    background: var(--navy-mid); height: 28px; padding: 0 8px;
+    cursor: pointer; user-select: none; border: none;
+  }
+  tr.group-header:hover td { background: var(--navy-light); }
+  .group-inner { display: flex; align-items: center; gap: 8px; height: 28px; }
+  .group-chevron { color: rgba(255,255,255,0.5); transition: transform 0.15s; flex-shrink: 0; display: flex; align-items: center; }
+  .group-header.collapsed .group-chevron { transform: rotate(-90deg); }
+  .group-route { font-family: var(--font-brand); font-size: 12px; font-weight: 600; color: #fff; }
+  .group-meta { font-size: 10px; color: rgba(255,255,255,0.4); }
+  .group-stats { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 10px; color: rgba(255,255,255,0.6); white-space: nowrap; }
+  .group-pill { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+  .group-pill.red   { background: var(--neg-lt);  color: var(--neg);  }
+  .group-pill.green { background: var(--pos-lt);  color: var(--pos);  }
+  .group-pill.amber { background: var(--warn-lt); color: var(--warn); }
+
+  /* ── Flight Row ──────────────────────────────────────────────── */
+  tr.flight-row { height: 36px; cursor: pointer; border: none; }
+  tr.flight-row td { border: none; padding: 0 5px; vertical-align: middle; }
+  tr.flight-row.even td { background: var(--cream); }
+  tr.flight-row.odd  td { background: var(--white); }
+  tr.flight-row:hover td { background: #f0f9ff !important; }
+  tr.flight-row.selected td { background: #e4f4f7 !important; }
+  tr.flight-row.hidden { display: none; }
+
+  /* expand btn */
+  .expand-cell { text-align: center; }
+  .expand-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 4px; cursor: pointer;
+    color: var(--neutral-lt); transition: color 0.1s, background 0.1s;
+  }
+  .expand-btn:hover { color: var(--neutral); background: var(--muted); }
+  .expand-btn svg { transition: transform 0.15s; }
+  .flight-row.cabin-open .expand-btn svg { transform: rotate(90deg); }
+
+  /* ── Cabin Sub-row ───────────────────────────────────────────── */
+  tr.cabin-row { height: 28px; border: none; }
+  tr.cabin-row td { border: none; padding: 0 5px; vertical-align: middle; background: #f8fbfc; }
+  tr.cabin-row.hidden { display: none; }
+  tr.cabin-row:hover td { background: #edf7f9 !important; }
+  tr.cabin-row td:first-child { position: relative; }
+  tr.cabin-row td:first-child::before {
+    content: ''; position: absolute;
+    left: 14px; top: 0; bottom: 0;
+    width: 1px; background: var(--muted);
+  }
+  tr.cabin-row.last-cabin td { border-bottom: 1px solid var(--muted); }
+
+  .cabin-label { display: inline-flex; align-items: center; gap: 4px; padding-left: 10px; }
+  .cabin-code {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 3px;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+  }
+  .cabin-code.y { background: #f1f5f9; color: var(--neutral); }
+  .cabin-code.c { background: #fef3cd; color: #7a5006; }
+  .cabin-name { font-size: 10px; color: var(--neutral-lt); }
+
+  /* ── Cell styles ─────────────────────────────────────────────── */
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+  .dot.green { background: var(--pos); }
+  .dot.amber { background: var(--warn); }
+  .dot.red   { background: var(--neg); }
+  .dot.grey  { background: var(--neutral-lt); }
+
+  /* Flight number + time stacked */
+  .cell-flight-wrap { display: flex; flex-direction: column; gap: 2px; line-height: 1; }
+  .cell-flight { font-size: 12px; font-weight: 600; color: var(--navy-deep); white-space: nowrap; }
+  .cell-time   { font-size: 10px; font-weight: 400; color: var(--neutral); }
+
+  .cell-sector { font-size: 11px; color: var(--neutral); white-space: nowrap; }
+
+  .cell-dow  { font-size: 10px; font-weight: 500; color: var(--neutral-lt); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+  .cell-date { font-size: 11px; font-weight: 500; color: var(--navy-deep); white-space: nowrap; }
+
+  .cell-ndo  { font-size: 11px; color: var(--neutral); text-align: right; white-space: nowrap; }
+  .cell-caplid { font-size: 10px; color: var(--neutral); text-align: right; white-space: nowrap; }
+  .cell-bkd    { font-size: 12px; font-weight: 600; color: var(--navy-deep); text-align: right; }
+  .cell-rev    { font-size: 11px; color: var(--navy-deep); text-align: right; white-space: nowrap; }
+
+  .lf-cell   { display: flex; align-items: center; gap: 6px; }
+  .lf-pct    { font-size: 12px; font-weight: 600; width: 40px; text-align: right; flex-shrink: 0; }
+  .lf-bar-bg { width: 58px; height: 3px; background: var(--muted); border-radius: 2px; overflow: hidden; flex-shrink: 0; }
+  .lf-bar-fill { height: 100%; border-radius: 2px; }
+  .lf-pct.green  { color: var(--pos); }
+  .lf-pct.amber  { color: var(--warn); }
+  .lf-pct.red    { color: var(--neg); }
+  .lf-pct.grey   { color: var(--neutral); }
+  .lf-bar-fill.green,
+  .lf-bar-fill.amber,
+  .lf-bar-fill.red,
+  .lf-bar-fill.grey  { background: var(--teal-mid); }
+
+  /* Selling class + current fare */
+  .sell-cell { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .class-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 18px; min-width: 26px; padding: 0 4px; border-radius: 4px;
+    font-size: 10px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  }
+  .class-pill.green { background: var(--pos-lt);  color: var(--pos);  }
+  .class-pill.amber { background: var(--warn-lt); color: var(--warn); }
+  .class-pill.red   { background: var(--neg-lt);  color: var(--neg);  }
+  .class-pill.grey  { background: #f1f5f9;        color: var(--neutral); }
+  .sell-fare { font-size: 11px; color: var(--navy-deep); }
+
+  /* Pickup + delta */
+  .delta { font-size: 11px; text-align: right; white-space: nowrap; }
+  .delta.green { color: var(--pos); }
+  .delta.amber { color: var(--warn); }
+  .delta.red   { color: var(--neg); }
+  .delta.grey  { color: var(--neutral); }
+
+  .fcst-gap { font-size: 11px; font-weight: 600; text-align: right; white-space: nowrap; }
+  .fcst-gap.green { color: var(--pos); }
+  .fcst-gap.amber { color: var(--warn); font-weight: 500; }
+  .fcst-gap.red   { color: var(--neg); }
+  .fcst-gap.grey  { color: var(--neutral); font-weight: 400; }
+
+  .fare-cell { font-size: 11px; white-space: nowrap; display: flex; align-items: center; gap: 3px; }
+  .fare-own  { color: var(--navy-deep); font-weight: 500; }
+  .fare-sep  { color: var(--neutral-lt); }
+  .fare-comp.grey  { color: var(--neutral); }
+  .fare-comp.amber { color: var(--warn); }
+  .fare-comp.red   { color: var(--neg); font-weight: 600; }
+  .fare-comp.green { color: var(--pos); }
+
+  .alert-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 18px; padding: 0 7px; border-radius: 4px; font-size: 10px; font-weight: 600;
+  }
+  .alert-pill.red   { background: var(--neg-lt);  color: var(--neg);  }
+  .alert-pill.amber { background: var(--warn-lt); color: var(--warn); }
+
+  .action-open { font-size: 11px; font-weight: 500; color: var(--teal-mid); white-space: nowrap; cursor: pointer; }
+  .action-open:hover { text-decoration: underline; }
+
+  /* Cabin row smaller overrides */
+  tr.cabin-row .cell-flight { font-size: 11px; }
+  tr.cabin-row .cell-bkd    { font-size: 10px; font-weight: 500; }
+  tr.cabin-row .cell-caplid { font-size: 9px; }
+  tr.cabin-row .cell-rev    { font-size: 10px; }
+  tr.cabin-row .lf-pct      { font-size: 11px; width: 36px; }
+  tr.cabin-row .lf-bar-bg   { width: 50px; }
+  tr.cabin-row .delta,
+  tr.cabin-row .fcst-gap    { font-size: 10px; }
+  tr.cabin-row .class-pill  { font-size: 9px; height: 16px; }
+  tr.cabin-row .sell-fare   { font-size: 10px; }
+  tr.cabin-row .fare-cell   { font-size: 10px; }
+  tr.cabin-row .alert-pill  { font-size: 9px; height: 16px; padding: 0 5px; }
+
+  /* Footer */
+  .table-footer {
+    height: 32px; background: var(--white); border-top: 1px solid var(--muted);
+    display: flex; align-items: center; padding: 0 16px;
+    font-size: 10px; color: var(--neutral-lt); position: sticky; bottom: 0;
+  }
+  .table-footer-right { margin-left: auto; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" stroke="#7edce2" stroke-width="1.4"/>
+        <polygon points="12,3 14.8,10 12,8.5 9.2,10" fill="#7edce2"/>
+        <polygon points="12,21 9.2,14 12,15.5 14.8,14" fill="#7edce2" opacity="0.4"/>
+        <line x1="12" y1="3" x2="12" y2="21" stroke="#7edce2" stroke-width="0.7" opacity="0.25"/>
+        <line x1="2" y1="12" x2="22" y2="12" stroke="#7edce2" stroke-width="0.7" opacity="0.25"/>
+      </svg>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-item" title="Home">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      </div>
+      <div class="nav-item active" title="Workbench">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </div>
+      <div class="nav-item" title="Alerts">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span class="badge"></span>
+      </div>
+      <div class="nav-item" title="Forecast">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/><polyline points="17,6 23,6 23,12"/></svg>
+      </div>
+      <div class="nav-item" title="Market Intelligence">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+      </div>
+      <div class="nav-item" title="Reports">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
+      <div class="nav-item" title="Setup &amp; Controls">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41M21 12h-2M5 12H3M12 21v-2M12 5V3"/></svg>
+      </div>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="nav-item" title="Help">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="avatar">AA</div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- Header -->
+    <div class="header-bar">
+      <span class="header-title">Workbench</span>
+      <div class="header-right">
+        <span class="last-updated">Last updated 2 min ago</span>
+        <div class="vdivider"></div>
+        <button class="btn-ghost">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Override
+        </button>
+        <button class="btn-ghost">
+          Bulk Actions
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg>
+        </button>
+        <div class="portfolio-chip">
+          SV Portfolio – Spring 26
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="date-chip">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Apr 1 – Apr 14, 2026
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg>
+      </div>
+      <div class="vdivider"></div>
+      <svg class="filter-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22,3 2,3 10,12.46 10,19 14,21 14,12.46 22,3"/></svg>
+      <div class="filter-expression">
+        <span class="expr-token">[Sector]</span>
+        <span class="expr-op">&nbsp;contains&nbsp;</span>
+        <span class="expr-val">"RUH-DXB"</span>
+        <span class="expr-kw">&nbsp;AND&nbsp;</span>
+        <span class="expr-token">[Signal]</span>
+        <span class="expr-op">&nbsp;=&nbsp;</span>
+        <span class="expr-val">Critical</span>
+        <span class="expr-cursor"></span>
+      </div>
+      <button class="btn-apply">Apply</button>
+      <div class="filter-right">
+        <button class="icon-btn" title="Columns">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </button>
+        <button class="btn-ghost">
+          Group: Route
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg>
+        </button>
+        <div class="vdivider"></div>
+        <button class="btn-export">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <table>
+        <colgroup>
+          <col class="c-sig">
+          <col class="c-exp">
+          <col class="c-flight">
+          <col class="c-sector">
+          <col class="c-dow">
+          <col class="c-date">
+          <col class="c-ndo">
+          <col class="c-caplid">
+          <col class="c-bkd">
+          <col class="c-lf">
+          <col class="c-sell">
+          <col class="c-rev">
+          <col class="c-avgf">
+          <col class="c-p1d">
+          <col class="c-p3d">
+          <col class="c-p7d">
+          <col class="c-w1">
+          <col class="c-sdly">
+          <col class="c-fcst">
+          <col class="c-comp">
+          <col class="c-alerts">
+          <col class="c-action">
+        </colgroup>
+        <thead>
+          <tr>
+            <th></th>
+            <th></th>
+            <th>Flight / Time</th>
+            <th>Sector</th>
+            <th>DoW</th>
+            <th>Date</th>
+            <th class="r">NDO</th>
+            <th class="r gs">Cap / LID</th>
+            <th class="r">Bkd</th>
+            <th>Load Factor</th>
+            <th class="gs">Class · Fare</th>
+            <th class="r">Revenue</th>
+            <th class="r gs">Avg Fare</th>
+            <th class="r">+1D</th>
+            <th class="r">+3D</th>
+            <th class="r">+7D</th>
+            <th class="r gs">W-1 Δ</th>
+            <th class="r">SDLY Δ</th>
+            <th class="r gs">Fcst Gap</th>
+            <th class="gs">Comp Fare</th>
+            <th class="r">Alerts</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- ══ GROUP: RUH → DXB ══════════════════════════════════════════ -->
+          <tr class="group-header" data-group="dxb">
+            <td colspan="22">
+              <div class="group-inner">
+                <span class="group-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg></span>
+                <span class="group-route">RUH → DXB</span>
+                <span class="group-meta">6 departures · Route RUH↔DXB</span>
+                <div class="group-stats">
+                  <span>Avg LF 73%</span>
+                  <span>$201.8K</span>
+                  <span class="group-pill red">9 alerts</span>
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- f1: SV101 Wed 01 Apr — HEALTHY, NDO 2d ─────────────── -->
+          <tr class="flight-row odd" data-group-child="dxb" data-flight="f1">
+            <td><span class="dot green"></span></td>
+            <td class="expand-cell"><span class="expand-btn" data-target="f1"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,6 15,12 9,18"/></svg></span></td>
+            <td><div class="cell-flight-wrap"><span class="cell-flight">SV101</span><span class="cell-time">10:30</span></div></td>
+            <td class="cell-sector">RUH-DXB</td>
+            <td class="cell-dow">Wed</td>
+            <td class="cell-date">01 Apr</td>
+            <td class="cell-ndo">2d</td>
+            <td class="cell-caplid gs">174 / 180</td>
+            <td class="cell-bkd">168</td>
+            <td><div class="lf-cell"><span class="lf-pct green">96.6%</span><div class="lf-bar-bg"><div class="lf-bar-fill green" style="width:96.6%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill green">B1</span><span class="sell-fare">$649</span></div></td>
+            <td class="cell-rev">$52.4K</td>
+            <td class="cell-rev gs">$312</td>
+            <td class="delta green">+3</td>
+            <td class="delta green">+8</td>
+            <td class="delta green">+18</td>
+            <td class="delta green gs">↑ +1.2pt</td>
+            <td class="delta green">↑ +2.1pt</td>
+            <td class="fcst-gap green gs">+6</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$649</span><span class="fare-sep"> · </span><span class="fare-comp grey">$609 EK</span></div></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr class="cabin-row hidden" data-cabin-parent="f1">
+            <td></td><td></td>
+            <td colspan="2"><div class="cabin-label"><span class="cabin-code c">C</span><span class="cabin-name">Business</span></div></td>
+            <td></td><td></td><td></td>
+            <td class="cell-caplid gs">4 / 4</td>
+            <td class="cell-bkd">4</td>
+            <td><div class="lf-cell"><span class="lf-pct green">100%</span><div class="lf-bar-bg" style="width:50px"><div class="lf-bar-fill green" style="width:100%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill green">B1</span><span class="sell-fare">$3,450</span></div></td>
+            <td class="cell-rev">$13.8K</td>
+            <td class="cell-rev gs">$3,450</td>
+            <td class="delta green">+1</td>
+            <td class="delta green">+2</td>
+            <td class="delta green">+2</td>
+            <td class="delta green gs">↑ +0.8pt</td>
+            <td class="delta green">↑ +0.8pt</td>
+            <td class="fcst-gap green gs">0</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$3,450</span><span class="fare-sep"> · </span><span class="fare-comp grey">$3,200 EK</span></div></td>
+            <td></td><td></td>
+          </tr>
+          <tr class="cabin-row hidden last-cabin" data-cabin-parent="f1">
+            <td></td><td></td>
+            <td colspan="2"><div class="cabin-label"><span class="cabin-code y">Y</span><span class="cabin-name">Economy</span></div></td>
+            <td></td><td></td><td></td>
+            <td class="cell-caplid gs">170 / 176</td>
+            <td class="cell-bkd">164</td>
+            <td><div class="lf-cell"><span class="lf-pct green">96.5%</span><div class="lf-bar-bg" style="width:50px"><div class="lf-bar-fill green" style="width:96.5%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill green">Y2</span><span class="sell-fare">$649</span></div></td>
+            <td class="cell-rev">$38.6K</td>
+            <td class="cell-rev gs">$235</td>
+            <td class="delta green">+2</td>
+            <td class="delta green">+6</td>
+            <td class="delta green">+16</td>
+            <td class="delta green gs">↑ +1.4pt</td>
+            <td class="delta green">↑ +2.8pt</td>
+            <td class="fcst-gap green gs">+6</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$649</span><span class="fare-sep"> · </span><span class="fare-comp grey">$609 EK</span></div></td>
+            <td></td><td></td>
+          </tr>
+
+          <!-- f2: SV101 Fri 03 Apr — CAUTION, NDO 4d ─────────────── -->
+          <tr class="flight-row even" data-group-child="dxb" data-flight="f2">
+            <td><span class="dot amber"></span></td>
+            <td class="expand-cell"><span class="expand-btn" data-target="f2"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,6 15,12 9,18"/></svg></span></td>
+            <td><div class="cell-flight-wrap"><span class="cell-flight">SV101</span><span class="cell-time">10:30</span></div></td>
+            <td class="cell-sector">RUH-DXB</td>
+            <td class="cell-dow">Fri</td>
+            <td class="cell-date">03 Apr</td>
+            <td class="cell-ndo">4d</td>
+            <td class="cell-caplid gs">174 / 180</td>
+            <td class="cell-bkd">142</td>
+            <td><div class="lf-cell"><span class="lf-pct amber">81.6%</span><div class="lf-bar-bg"><div class="lf-bar-fill amber" style="width:81.6%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill amber">M</span><span class="sell-fare">$449</span></div></td>
+            <td class="cell-rev">$42.8K</td>
+            <td class="cell-rev gs">$301</td>
+            <td class="delta amber">+4</td>
+            <td class="delta green">+12</td>
+            <td class="delta amber">+9</td>
+            <td class="delta amber gs">↓ −1.8pt</td>
+            <td class="delta amber">↓ −3.2pt</td>
+            <td class="fcst-gap amber gs">−16</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$449</span><span class="fare-sep"> · </span><span class="fare-comp amber">$419 EK</span></div></td>
+            <td><span class="alert-pill amber">2</span></td>
+            <td></td>
+          </tr>
+          <tr class="cabin-row hidden" data-cabin-parent="f2">
+            <td></td><td></td>
+            <td colspan="2"><div class="cabin-label"><span class="cabin-code c">C</span><span class="cabin-name">Business</span></div></td>
+            <td></td><td></td><td></td>
+            <td class="cell-caplid gs">4 / 4</td>
+            <td class="cell-bkd">3</td>
+            <td><div class="lf-cell"><span class="lf-pct amber">75.0%</span><div class="lf-bar-bg" style="width:50px"><div class="lf-bar-fill amber" style="width:75%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill amber">C</span><span class="sell-fare">$2,950</span></div></td>
+            <td class="cell-rev">$8.9K</td>
+            <td class="cell-rev gs">$2,967</td>
+            <td class="delta amber">+1</td>
+            <td class="delta amber">+1</td>
+            <td class="delta amber">+1</td>
+            <td class="delta amber gs">↓ −1.2pt</td>
+            <td class="delta amber">↓ −1.2pt</td>
+            <td class="fcst-gap amber gs">−1</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$2,950</span><span class="fare-sep"> · </span><span class="fare-comp amber">$2,800 EK</span></div></td>
+            <td></td><td></td>
+          </tr>
+          <tr class="cabin-row hidden last-cabin" data-cabin-parent="f2">
+            <td></td><td></td>
+            <td colspan="2"><div class="cabin-label"><span class="cabin-code y">Y</span><span class="cabin-name">Economy</span></div></td>
+            <td></td><td></td><td></td>
+            <td class="cell-caplid gs">170 / 176</td>
+            <td class="cell-bkd">139</td>
+            <td><div class="lf-cell"><span class="lf-pct amber">81.8%</span><div class="lf-bar-bg" style="width:50px"><div class="lf-bar-fill amber" style="width:81.8%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill amber">M</span><span class="sell-fare">$449</span></div></td>
+            <td class="cell-rev">$33.9K</td>
+            <td class="cell-rev gs">$244</td>
+            <td class="delta amber">+3</td>
+            <td class="delta green">+11</td>
+            <td class="delta amber">+8</td>
+            <td class="delta amber gs">↓ −2.1pt</td>
+            <td class="delta amber">↓ −3.5pt</td>
+            <td class="fcst-gap amber gs">−15</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$449</span><span class="fare-sep"> · </span><span class="fare-comp amber">$419 EK</span></div></td>
+            <td></td><td></td>
+          </tr>
+
+          <!-- f3: SV103 Sat 04 Apr — CRITICAL, NDO 5d ─────────────── -->
+          <tr class="flight-row odd" data-group-child="dxb" data-flight="f3">
+            <td><span class="dot red"></span></td>
+            <td class="expand-cell"><span class="expand-btn" data-target="f3"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,6 15,12 9,18"/></svg></span></td>
+            <td><div class="cell-flight-wrap"><span class="cell-flight">SV103</span><span class="cell-time">14:15</span></div></td>
+            <td class="cell-sector">RUH-DXB</td>
+            <td class="cell-dow">Sat</td>
+            <td class="cell-date">04 Apr</td>
+            <td class="cell-ndo">5d</td>
+            <td class="cell-caplid gs">174 / 180</td>
+            <td class="cell-bkd">98</td>
+            <td><div class="lf-cell"><span class="lf-pct red">56.3%</span><div class="lf-bar-bg"><div class="lf-bar-fill red" style="width:56.3%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill red">Y4</span><span class="sell-fare">$349</span></div></td>
+            <td class="cell-rev">$28.9K</td>
+            <td class="cell-rev gs">$295</td>
+            <td class="delta red">+1</td>
+            <td class="delta red">+4</td>
+            <td class="delta red">+3</td>
+            <td class="delta red gs">↓ −4.1pt</td>
+            <td class="delta red">↓ −11.2pt</td>
+            <td class="fcst-gap red gs">−32</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$349</span><span class="fare-sep"> · </span><span class="fare-comp red">$299 EK</span></div></td>
+            <td><span class="alert-pill red">3</span></td>
+            <td><span class="action-open">Open →</span></td>
+          </tr>
+          <tr class="cabin-row hidden last-cabin" data-cabin-parent="f3">
+            <td></td><td></td>
+            <td colspan="2"><div class="cabin-label"><span class="cabin-code y">Y</span><span class="cabin-name">Economy</span></div></td>
+            <td></td><td></td><td></td>
+            <td class="cell-caplid gs">174 / 180</td>
+            <td class="cell-bkd">98</td>
+            <td><div class="lf-cell"><span class="lf-pct red">56.3%</span><div class="lf-bar-bg" style="width:50px"><div class="lf-bar-fill red" style="width:56.3%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill red">Y4</span><span class="sell-fare">$349</span></div></td>
+            <td class="cell-rev">$28.9K</td>
+            <td class="cell-rev gs">$295</td>
+            <td class="delta red">+1</td>
+            <td class="delta red">+4</td>
+            <td class="delta red">+3</td>
+            <td class="delta red gs">↓ −4.1pt</td>
+            <td class="delta red">↓ −11.2pt</td>
+            <td class="fcst-gap red gs">−32</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$349</span><span class="fare-sep"> · </span><span class="fare-comp red">$299 EK</span></div></td>
+            <td></td><td></td>
+          </tr>
+
+          <!-- f4: SV101 Mon 06 Apr — CRITICAL, NDO 7d ─────────────── -->
+          <tr class="flight-row even" data-group-child="dxb" data-flight="f4">
+            <td><span class="dot red"></span></td>
+            <td class="expand-cell"><span class="expand-btn" data-target="f4"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,6 15,12 9,18"/></svg></span></td>
+            <td><div class="cell-flight-wrap"><span class="cell-flight">SV101</span><span class="cell-time">10:30</span></div></td>
+            <td class="cell-sector">RUH-DXB</td>
+            <td class="cell-dow">Mon</td>
+            <td class="cell-date">06 Apr</td>
+            <td class="cell-ndo">7d</td>
+            <td class="cell-caplid gs">174 / 180</td>
+            <td class="cell-bkd">88</td>
+            <td><div class="lf-cell"><span class="lf-pct red">50.6%</span><div class="lf-bar-bg"><div class="lf-bar-fill red" style="width:50.6%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill red">Q</span><span class="sell-fare">$299</span></div></td>
+            <td class="cell-rev">$24.2K</td>
+            <td class="cell-rev gs">$275</td>
+            <td class="delta red">+2</td>
+            <td class="delta red">+5</td>
+            <td class="delta red">+2</td>
+            <td class="delta red gs">↓ −3.5pt</td>
+            <td class="delta red">↓ −7.8pt</td>
+            <td class="fcst-gap red gs">−57</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$299</span><span class="fare-sep"> · </span><span class="fare-comp red">$279 EK</span></div></td>
+            <td><span class="alert-pill red">1</span></td>
+            <td><span class="action-open">Open →</span></td>
+          </tr>
+          <tr class="cabin-row hidden last-cabin" data-cabin-parent="f4">
+            <td></td><td></td>
+            <td colspan="2"><div class="cabin-label"><span class="cabin-code y">Y</span><span class="cabin-name">Economy</span></div></td>
+            <td></td><td></td><td></td>
+            <td class="cell-caplid gs">174 / 180</td>
+            <td class="cell-bkd">88</td>
+            <td><div class="lf-cell"><span class="lf-pct red">50.6%</span><div class="lf-bar-bg" style="width:50px"><div class="lf-bar-fill red" style="width:50.6%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill red">Q</span><span class="sell-fare">$299</span></div></td>
+            <td class="cell-rev">$24.2K</td>
+            <td class="cell-rev gs">$275</td>
+            <td class="delta red">+2</td>
+            <td class="delta red">+5</td>
+            <td class="delta red">+2</td>
+            <td class="delta red gs">↓ −3.5pt</td>
+            <td class="delta red">↓ −7.8pt</td>
+            <td class="fcst-gap red gs">−57</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$299</span><span class="fare-sep"> · </span><span class="fare-comp red">$279 EK</span></div></td>
+            <td></td><td></td>
+          </tr>
+
+          <!-- f5: SV105 Tue 07 Apr — CAUTION, NDO 8d ─────────────── -->
+          <tr class="flight-row odd" data-group-child="dxb" data-flight="f5">
+            <td><span class="dot amber"></span></td>
+            <td class="expand-cell"><span class="expand-btn" data-target="f5"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,6 15,12 9,18"/></svg></span></td>
+            <td><div class="cell-flight-wrap"><span class="cell-flight">SV105</span><span class="cell-time">18:45</span></div></td>
+            <td class="cell-sector">RUH-DXB</td>
+            <td class="cell-dow">Tue</td>
+            <td class="cell-date">07 Apr</td>
+            <td class="cell-ndo">8d</td>
+            <td class="cell-caplid gs">174 / 174</td>
+            <td class="cell-bkd">110</td>
+            <td><div class="lf-cell"><span class="lf-pct amber">63.2%</span><div class="lf-bar-bg"><div class="lf-bar-fill amber" style="width:63.2%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill amber">H</span><span class="sell-fare">$379</span></div></td>
+            <td class="cell-rev">$31.5K</td>
+            <td class="cell-rev gs">$286</td>
+            <td class="delta amber">+3</td>
+            <td class="delta amber">+8</td>
+            <td class="delta amber">+7</td>
+            <td class="delta amber gs">↓ −2.2pt</td>
+            <td class="delta amber">↓ −3.1pt</td>
+            <td class="fcst-gap amber gs">−28</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$379</span><span class="fare-sep"> · </span><span class="fare-comp amber">$359 EK</span></div></td>
+            <td><span class="alert-pill amber">1</span></td>
+            <td></td>
+          </tr>
+          <tr class="cabin-row hidden last-cabin" data-cabin-parent="f5">
+            <td></td><td></td>
+            <td colspan="2"><div class="cabin-label"><span class="cabin-code y">Y</span><span class="cabin-name">Economy</span></div></td>
+            <td></td><td></td><td></td>
+            <td class="cell-caplid gs">174 / 174</td>
+            <td class="cell-bkd">110</td>
+            <td><div class="lf-cell"><span class="lf-pct amber">63.2%</span><div class="lf-bar-bg" style="width:50px"><div class="lf-bar-fill amber" style="width:63.2%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill amber">H</span><span class="sell-fare">$379</span></div></td>
+            <td class="cell-rev">$31.5K</td>
+            <td class="cell-rev gs">$286</td>
+            <td class="delta amber">+3</td>
+            <td class="delta amber">+8</td>
+            <td class="delta amber">+7</td>
+            <td class="delta amber gs">↓ −2.2pt</td>
+            <td class="delta amber">↓ −3.1pt</td>
+            <td class="fcst-gap amber gs">−28</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$379</span><span class="fare-sep"> · </span><span class="fare-comp amber">$359 EK</span></div></td>
+            <td></td><td></td>
+          </tr>
+
+          <!-- f6: SV101 Thu 09 Apr — NEUTRAL (far), NDO 10d ────────── -->
+          <tr class="flight-row even" data-group-child="dxb" data-flight="f6">
+            <td><span class="dot grey"></span></td>
+            <td class="expand-cell"><span class="expand-btn" data-target="f6"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,6 15,12 9,18"/></svg></span></td>
+            <td><div class="cell-flight-wrap"><span class="cell-flight">SV101</span><span class="cell-time">10:30</span></div></td>
+            <td class="cell-sector">RUH-DXB</td>
+            <td class="cell-dow">Thu</td>
+            <td class="cell-date">09 Apr</td>
+            <td class="cell-ndo">10d</td>
+            <td class="cell-caplid gs">174 / 174</td>
+            <td class="cell-bkd">88</td>
+            <td><div class="lf-cell"><span class="lf-pct grey">50.6%</span><div class="lf-bar-bg"><div class="lf-bar-fill grey" style="width:50.6%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill grey">M</span><span class="sell-fare">$399</span></div></td>
+            <td class="cell-rev">$22.1K</td>
+            <td class="cell-rev gs">$251</td>
+            <td class="delta grey">+4</td>
+            <td class="delta grey">+11</td>
+            <td class="delta grey">+11</td>
+            <td class="delta grey gs">→ +0.3pt</td>
+            <td class="delta grey">→ +0.8pt</td>
+            <td class="fcst-gap grey gs">−45</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$399</span><span class="fare-sep"> · </span><span class="fare-comp grey">$389 EK</span></div></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr class="cabin-row hidden last-cabin" data-cabin-parent="f6">
+            <td></td><td></td>
+            <td colspan="2"><div class="cabin-label"><span class="cabin-code y">Y</span><span class="cabin-name">Economy</span></div></td>
+            <td></td><td></td><td></td>
+            <td class="cell-caplid gs">174 / 174</td>
+            <td class="cell-bkd">88</td>
+            <td><div class="lf-cell"><span class="lf-pct grey">50.6%</span><div class="lf-bar-bg" style="width:50px"><div class="lf-bar-fill grey" style="width:50.6%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill grey">M</span><span class="sell-fare">$399</span></div></td>
+            <td class="cell-rev">$22.1K</td>
+            <td class="cell-rev gs">$251</td>
+            <td class="delta grey">+4</td>
+            <td class="delta grey">+11</td>
+            <td class="delta grey">+11</td>
+            <td class="delta grey gs">→ +0.3pt</td>
+            <td class="delta grey">→ +0.8pt</td>
+            <td class="fcst-gap grey gs">−45</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$399</span><span class="fare-sep"> · </span><span class="fare-comp grey">$389 EK</span></div></td>
+            <td></td><td></td>
+          </tr>
+
+          <!-- ══ GROUP: RUH → BOM ══════════════════════════════════════════ -->
+          <tr class="group-header" data-group="bom">
+            <td colspan="22">
+              <div class="group-inner">
+                <span class="group-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg></span>
+                <span class="group-route">RUH → BOM</span>
+                <span class="group-meta">3 departures · Route RUH↔BOM</span>
+                <div class="group-stats">
+                  <span>Avg LF 64%</span>
+                  <span>$168.7K</span>
+                  <span class="group-pill red">7 alerts</span>
+                </div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- f7: SV201 Thu 02 Apr — CAUTION, NDO 3d ─────────────── -->
+          <tr class="flight-row odd" data-group-child="bom" data-flight="f7">
+            <td><span class="dot amber"></span></td>
+            <td class="expand-cell"><span class="expand-btn" data-target="f7"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,6 15,12 9,18"/></svg></span></td>
+            <td><div class="cell-flight-wrap"><span class="cell-flight">SV201</span><span class="cell-time">08:20</span></div></td>
+            <td class="cell-sector">RUH-BOM</td>
+            <td class="cell-dow">Thu</td>
+            <td class="cell-date">02 Apr</td>
+            <td class="cell-ndo">3d</td>
+            <td class="cell-caplid gs">256 / 264</td>
+            <td class="cell-bkd">198</td>
+            <td><div class="lf-cell"><span class="lf-pct amber">77.3%</span><div class="lf-bar-bg"><div class="lf-bar-fill amber" style="width:77.3%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill amber">H</span><span class="sell-fare">$529</span></div></td>
+            <td class="cell-rev">$68.4K</td>
+            <td class="cell-rev gs">$345</td>
+            <td class="delta amber">+5</td>
+            <td class="delta amber">+11</td>
+            <td class="delta amber">+5</td>
+            <td class="delta amber gs">↓ −0.9pt</td>
+            <td class="delta amber">↓ −1.2pt</td>
+            <td class="fcst-gap amber gs">−22</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$529</span><span class="fare-sep"> · </span><span class="fare-comp amber">$479 EK</span></div></td>
+            <td><span class="alert-pill amber">1</span></td>
+            <td></td>
+          </tr>
+          <tr class="cabin-row hidden" data-cabin-parent="f7">
+            <td></td><td></td>
+            <td colspan="2"><div class="cabin-label"><span class="cabin-code c">C</span><span class="cabin-name">Business</span></div></td>
+            <td></td><td></td><td></td>
+            <td class="cell-caplid gs">8 / 8</td>
+            <td class="cell-bkd">6</td>
+            <td><div class="lf-cell"><span class="lf-pct amber">75.0%</span><div class="lf-bar-bg" style="width:50px"><div class="lf-bar-fill amber" style="width:75%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill amber">C</span><span class="sell-fare">$2,800</span></div></td>
+            <td class="cell-rev">$16.8K</td>
+            <td class="cell-rev gs">$2,800</td>
+            <td class="delta amber">+2</td>
+            <td class="delta amber">+2</td>
+            <td class="delta amber">+1</td>
+            <td class="delta amber gs">↓ −0.5pt</td>
+            <td class="delta amber">↓ −1.8pt</td>
+            <td class="fcst-gap amber gs">−2</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$2,800</span><span class="fare-sep"> · </span><span class="fare-comp amber">$2,600 EK</span></div></td>
+            <td></td><td></td>
+          </tr>
+          <tr class="cabin-row hidden last-cabin" data-cabin-parent="f7">
+            <td></td><td></td>
+            <td colspan="2"><div class="cabin-label"><span class="cabin-code y">Y</span><span class="cabin-name">Economy</span></div></td>
+            <td></td><td></td><td></td>
+            <td class="cell-caplid gs">248 / 256</td>
+            <td class="cell-bkd">192</td>
+            <td><div class="lf-cell"><span class="lf-pct amber">77.4%</span><div class="lf-bar-bg" style="width:50px"><div class="lf-bar-fill amber" style="width:77.4%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill amber">H</span><span class="sell-fare">$529</span></div></td>
+            <td class="cell-rev">$51.6K</td>
+            <td class="cell-rev gs">$269</td>
+            <td class="delta amber">+3</td>
+            <td class="delta amber">+9</td>
+            <td class="delta amber">+4</td>
+            <td class="delta amber gs">↓ −1.1pt</td>
+            <td class="delta amber">↓ −0.9pt</td>
+            <td class="fcst-gap amber gs">−20</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$529</span><span class="fare-sep"> · </span><span class="fare-comp amber">$479 EK</span></div></td>
+            <td></td><td></td>
+          </tr>
+
+          <!-- f8: SV201 Sun 05 Apr — CRITICAL, NDO 6d ─────────────── -->
+          <tr class="flight-row even" data-group-child="bom" data-flight="f8">
+            <td><span class="dot red"></span></td>
+            <td class="expand-cell"><span class="expand-btn" data-target="f8"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,6 15,12 9,18"/></svg></span></td>
+            <td><div class="cell-flight-wrap"><span class="cell-flight">SV201</span><span class="cell-time">08:20</span></div></td>
+            <td class="cell-sector">RUH-BOM</td>
+            <td class="cell-dow">Sun</td>
+            <td class="cell-date">05 Apr</td>
+            <td class="cell-ndo">6d</td>
+            <td class="cell-caplid gs">256 / 264</td>
+            <td class="cell-bkd">142</td>
+            <td><div class="lf-cell"><span class="lf-pct red">55.5%</span><div class="lf-bar-bg"><div class="lf-bar-fill red" style="width:55.5%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill red">Y4</span><span class="sell-fare">$429</span></div></td>
+            <td class="cell-rev">$48.2K</td>
+            <td class="cell-rev gs">$339</td>
+            <td class="delta red">+1</td>
+            <td class="delta red">+4</td>
+            <td class="delta red">+3</td>
+            <td class="delta red gs">↓ −6.2pt</td>
+            <td class="delta red">↓ −14.1pt</td>
+            <td class="fcst-gap red gs">−58</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$429</span><span class="fare-sep"> · </span><span class="fare-comp red">$399 EK</span></div></td>
+            <td><span class="alert-pill red">4</span></td>
+            <td><span class="action-open">Open →</span></td>
+          </tr>
+          <tr class="cabin-row hidden last-cabin" data-cabin-parent="f8">
+            <td></td><td></td>
+            <td colspan="2"><div class="cabin-label"><span class="cabin-code y">Y</span><span class="cabin-name">Economy</span></div></td>
+            <td></td><td></td><td></td>
+            <td class="cell-caplid gs">256 / 264</td>
+            <td class="cell-bkd">142</td>
+            <td><div class="lf-cell"><span class="lf-pct red">55.5%</span><div class="lf-bar-bg" style="width:50px"><div class="lf-bar-fill red" style="width:55.5%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill red">Y4</span><span class="sell-fare">$429</span></div></td>
+            <td class="cell-rev">$48.2K</td>
+            <td class="cell-rev gs">$339</td>
+            <td class="delta red">+1</td>
+            <td class="delta red">+4</td>
+            <td class="delta red">+3</td>
+            <td class="delta red gs">↓ −6.2pt</td>
+            <td class="delta red">↓ −14.1pt</td>
+            <td class="fcst-gap red gs">−58</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$429</span><span class="fare-sep"> · </span><span class="fare-comp red">$399 EK</span></div></td>
+            <td></td><td></td>
+          </tr>
+
+          <!-- f9: SV203 Tue 07 Apr — CAUTION, NDO 8d ─────────────── -->
+          <tr class="flight-row odd" data-group-child="bom" data-flight="f9">
+            <td><span class="dot amber"></span></td>
+            <td class="expand-cell"><span class="expand-btn" data-target="f9"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,6 15,12 9,18"/></svg></span></td>
+            <td><div class="cell-flight-wrap"><span class="cell-flight">SV203</span><span class="cell-time">21:55</span></div></td>
+            <td class="cell-sector">RUH-BOM</td>
+            <td class="cell-dow">Tue</td>
+            <td class="cell-date">07 Apr</td>
+            <td class="cell-ndo">8d</td>
+            <td class="cell-caplid gs">256 / 256</td>
+            <td class="cell-bkd">155</td>
+            <td><div class="lf-cell"><span class="lf-pct amber">60.5%</span><div class="lf-bar-bg"><div class="lf-bar-fill amber" style="width:60.5%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill amber">Y</span><span class="sell-fare">$389</span></div></td>
+            <td class="cell-rev">$52.1K</td>
+            <td class="cell-rev gs">$336</td>
+            <td class="delta amber">+3</td>
+            <td class="delta amber">+7</td>
+            <td class="delta amber">+6</td>
+            <td class="delta amber gs">↓ −2.8pt</td>
+            <td class="delta amber">↓ −5.3pt</td>
+            <td class="fcst-gap amber gs">−40</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$389</span><span class="fare-sep"> · </span><span class="fare-comp amber">$369 EK</span></div></td>
+            <td><span class="alert-pill amber">2</span></td>
+            <td></td>
+          </tr>
+          <tr class="cabin-row hidden last-cabin" data-cabin-parent="f9">
+            <td></td><td></td>
+            <td colspan="2"><div class="cabin-label"><span class="cabin-code y">Y</span><span class="cabin-name">Economy</span></div></td>
+            <td></td><td></td><td></td>
+            <td class="cell-caplid gs">256 / 256</td>
+            <td class="cell-bkd">155</td>
+            <td><div class="lf-cell"><span class="lf-pct amber">60.5%</span><div class="lf-bar-bg" style="width:50px"><div class="lf-bar-fill amber" style="width:60.5%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill amber">Y</span><span class="sell-fare">$389</span></div></td>
+            <td class="cell-rev">$52.1K</td>
+            <td class="cell-rev gs">$336</td>
+            <td class="delta amber">+3</td>
+            <td class="delta amber">+7</td>
+            <td class="delta amber">+6</td>
+            <td class="delta amber gs">↓ −2.8pt</td>
+            <td class="delta amber">↓ −5.3pt</td>
+            <td class="fcst-gap amber gs">−40</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$389</span><span class="fare-sep"> · </span><span class="fare-comp amber">$369 EK</span></div></td>
+            <td></td><td></td>
+          </tr>
+
+          <!-- ══ GROUP: RUH → CAI (collapsed) ════════════════════════════ -->
+          <tr class="group-header collapsed" data-group="cai">
+            <td colspan="22">
+              <div class="group-inner">
+                <span class="group-chevron"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg></span>
+                <span class="group-route">RUH → CAI</span>
+                <span class="group-meta">4 departures · Route RUH↔CAI</span>
+                <div class="group-stats">
+                  <span>Avg LF 88%</span>
+                  <span>$194.0K</span>
+                  <span class="group-pill green">0 alerts</span>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="flight-row odd hidden" data-group-child="cai" data-flight="f10">
+            <td><span class="dot green"></span></td>
+            <td class="expand-cell"><span class="expand-btn" data-target="f10"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,6 15,12 9,18"/></svg></span></td>
+            <td><div class="cell-flight-wrap"><span class="cell-flight">SV301</span><span class="cell-time">07:45</span></div></td>
+            <td class="cell-sector">RUH-CAI</td>
+            <td class="cell-dow">Wed</td>
+            <td class="cell-date">01 Apr</td>
+            <td class="cell-ndo">2d</td>
+            <td class="cell-caplid gs">189 / 196</td>
+            <td class="cell-bkd">182</td>
+            <td><div class="lf-cell"><span class="lf-pct green">96.3%</span><div class="lf-bar-bg"><div class="lf-bar-fill green" style="width:96.3%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill green">B1</span><span class="sell-fare">$449</span></div></td>
+            <td class="cell-rev">$44.2K</td>
+            <td class="cell-rev gs">$243</td>
+            <td class="delta green">+3</td>
+            <td class="delta green">+8</td>
+            <td class="delta green">+12</td>
+            <td class="delta green gs">↑ +2.1pt</td>
+            <td class="delta green">↑ +5.4pt</td>
+            <td class="fcst-gap green gs">+7</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$449</span><span class="fare-sep"> · </span><span class="fare-comp green">$499 EK</span></div></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr class="cabin-row hidden last-cabin" data-cabin-parent="f10">
+            <td></td><td></td>
+            <td colspan="2"><div class="cabin-label"><span class="cabin-code y">Y</span><span class="cabin-name">Economy</span></div></td>
+            <td></td><td></td><td></td>
+            <td class="cell-caplid gs">189 / 196</td>
+            <td class="cell-bkd">182</td>
+            <td><div class="lf-cell"><span class="lf-pct green">96.3%</span><div class="lf-bar-bg" style="width:50px"><div class="lf-bar-fill green" style="width:96.3%"></div></div></div></td>
+            <td class="gs"><div class="sell-cell"><span class="class-pill green">B1</span><span class="sell-fare">$449</span></div></td>
+            <td class="cell-rev">$44.2K</td>
+            <td class="cell-rev gs">$243</td>
+            <td class="delta green">+3</td>
+            <td class="delta green">+8</td>
+            <td class="delta green">+12</td>
+            <td class="delta green gs">↑ +2.1pt</td>
+            <td class="delta green">↑ +5.4pt</td>
+            <td class="fcst-gap green gs">+7</td>
+            <td class="gs"><div class="fare-cell"><span class="fare-own">$449</span><span class="fare-sep"> · </span><span class="fare-comp green">$499 EK</span></div></td>
+            <td></td><td></td>
+          </tr>
+
+        </tbody>
+      </table>
+
+      <div class="table-footer">
+        <span>9 flights visible · 3 routes · Horizon Apr 1–14, 2026</span>
+        <span class="table-footer-right">36 flights in portfolio</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Route group collapse/expand
+  document.querySelectorAll('tr.group-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const group = header.dataset.group;
+      const collapsed = header.classList.toggle('collapsed');
+      document.querySelectorAll(`[data-group-child="${group}"]`).forEach(row => {
+        row.classList.toggle('hidden', collapsed);
+      });
+      if (collapsed) {
+        document.querySelectorAll(`[data-group-child="${group}"]`).forEach(flightRow => {
+          const fid = flightRow.dataset.flight;
+          if (fid) {
+            flightRow.classList.remove('cabin-open');
+            document.querySelectorAll(`[data-cabin-parent="${fid}"]`).forEach(cr => cr.classList.add('hidden'));
+          }
+        });
+      }
+    });
+  });
+
+  // Cabin expand/collapse
+  document.querySelectorAll('.expand-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const fid = btn.dataset.target;
+      const flightRow = btn.closest('tr.flight-row');
+      const isOpen = flightRow.classList.toggle('cabin-open');
+      document.querySelectorAll(`[data-cabin-parent="${fid}"]`).forEach(cr => {
+        cr.classList.toggle('hidden', !isOpen);
+      });
+    });
+  });
+
+  // Flight row selection
+  document.querySelectorAll('tr.flight-row').forEach(row => {
+    row.addEventListener('click', () => {
+      document.querySelectorAll('tr.flight-row').forEach(r => r.classList.remove('selected'));
+      row.classList.add('selected');
+    });
+  });
+</script>
+</body>
+</html>
